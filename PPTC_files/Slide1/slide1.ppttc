@@ -1,0 +1,177 @@
+[
+    {
+        "template": "C:\\Users\\aisvath.r.lv\\Desktop\\Deck Automation\\Insights Deck Automation\\PPT_Templates\\one_slide_testing.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "FY20"
+                        },
+                        {
+                            "string": "FY21"
+                        },
+                        {
+                            "string": "FY22"
+                        },
+                        {
+                            "string": "FY23"
+                        },
+                        {
+                            "string": "FY24"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "On Premise"
+                        },
+                        {
+                            "number": 33.0
+                        },
+                        {
+                            "number": 31.0
+                        },
+                        {
+                            "number": 43.0
+                        },
+                        {
+                            "number": 45.0
+                        },
+                        {
+                            "number": 22.0
+                        }
+                    ],
+                    [
+                        {
+                            "string": "Off Premise"
+                        },
+                        {
+                            "number": 208.0
+                        },
+                        {
+                            "number": 228.0
+                        },
+                        {
+                            "number": 223.0
+                        },
+                        {
+                            "number": 228.0
+                        },
+                        {
+                            "number": 119.0
+                        }
+                    ]
+                ]
+            },
+            {
+                "name": "Chart2",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "FY20"
+                        },
+                        {
+                            "string": "FY21"
+                        },
+                        {
+                            "string": "FY22"
+                        },
+                        {
+                            "string": "FY23"
+                        },
+                        {
+                            "string": "FY24"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "On Premise"
+                        },
+                        {
+                            "number": 7485.0
+                        },
+                        {
+                            "number": 7279.0
+                        },
+                        {
+                            "number": 10562.0
+                        },
+                        {
+                            "number": 11487.0
+                        },
+                        {
+                            "number": 5748.0
+                        }
+                    ],
+                    [
+                        {
+                            "string": "Off Premise"
+                        },
+                        {
+                            "number": 39571.0
+                        },
+                        {
+                            "number": 45666.0
+                        },
+                        {
+                            "number": 44640.0
+                        },
+                        {
+                            "number": 45710.0
+                        },
+                        {
+                            "number": 23728.0
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+]

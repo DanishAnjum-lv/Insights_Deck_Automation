@@ -1,0 +1,12 @@
+# Ignore virtual environment folder (venv is outside the project directory, so no need to ignore here)
+venv/
+
+# Ignore Python bytecode files
+__pycache__/
+*.pyc
+
+# Ignore VSCode settings
+.vscode/
+
+# Ignore other unnecessary files (e.g., IDE config files, log files)
+*.log
