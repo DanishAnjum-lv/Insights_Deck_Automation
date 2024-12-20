@@ -101,13 +101,13 @@ def calculate_cdi(df, year, quarters, categories, manufacturer_supplier=None):
 def Slide21(df,year,quarters,categories):
     # Example usage for all suppliers combined
     cdi_all_suppliers = calculate_cdi(df, year, quarters, categories)
-    print("CDI for All Suppliers:\n", cdi_all_suppliers)
+    # print("CDI for All Suppliers:\n", cdi_all_suppliers)
 
     # cdi_all_suppliers.to_excel('AllSuppliers_CategoriesCDI(Slide21).xlsx',index=False)
 
     all_categories = df['New Category'].unique()
     cdi_all_categories_all_suppliers = calculate_cdi(df, year, quarters, all_categories)
-    print("CDI for All Categories and All Suppliers:\n", cdi_all_categories_all_suppliers)
+    # print("CDI for All Categories and All Suppliers:\n", cdi_all_categories_all_suppliers)
 
     output_path = r"Excel_Templates\\Slide21\\Slide21.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
