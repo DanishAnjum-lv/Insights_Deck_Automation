@@ -186,7 +186,8 @@ def Slide2(df,year,quarters,categories):
     growth_decliners_output_df['FY23 Off Prem'] = map_contributions1(df_2023_off_growth_decliners, 'FY23 Off Prem')
 
     # Export the results to Excel
-    with pd.ExcelWriter('PriceTier_Contribution(Slide2).xlsx', engine='openpyxl') as writer:
+    output_path = r"Excel_Templates\\Slide2\\Slide2.xlsx"
+    with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         output_df_except_sp.to_excel(writer, sheet_name='Chart 1', index=False)
         output_df_sp_only.to_excel(writer, sheet_name='SP+', index=False)
         point_change_df.to_excel(writer, sheet_name='Point Chg', index=False)
