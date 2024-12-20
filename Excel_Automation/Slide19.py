@@ -191,7 +191,8 @@ def Slide19(df,precovid_year,current_year,quarters):
     growth_decliners, growth_drivers = calculate_growth(df, prusa_index, all_index, output_df)
     
     # Step 4: Export to Excel
-    with pd.ExcelWriter('TopGeo_OnPremSplitReturnIndex(Slide19).xlsx', engine='openpyxl') as writer:
+    output_path = r"Excel_Templates\\Slide19\\Slide19.xlsx"
+    with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         output_df.to_excel(writer, sheet_name='Chart 1', index=False)
         growth_decliners.to_excel(writer, sheet_name='growth_decliners', index=False)
         growth_drivers.to_excel(writer, sheet_name='growth_drivers', index=False)
