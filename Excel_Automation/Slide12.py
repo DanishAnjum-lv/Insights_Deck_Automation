@@ -1,3 +1,5 @@
+import pandas as pd
+
 def calculate_category_index(df, fiscal_year, quarters, value_column, categories):
     """
     Calculate indices for the specified categories, including special cases like 'NA WHISKEY' and 'TEQUILA'.
@@ -43,7 +45,7 @@ def calculate_total_spirits_index(df, fiscal_year, quarters, value_column):
     return total_value_column / total_total_value if total_total_value != 0 else 0
 
 
-def generate_index_comparison(df, quarters, value_column, categories):
+def generate_index_comparison(df, quarters, value_column, categories,precovid_year,current_year):
     """
     Generate the final index comparison for the market and PRUSA.
     """
@@ -86,16 +88,19 @@ def generate_index_comparison(df, quarters, value_column, categories):
 def Slide12(df,precovid_year,current_year,quarters,categories):
     value_column = 'On Prem Value AP2'
 
-    final_index_comparison = generate_index_comparison(df, quarters, value_column, categories)
+    final_index_comparison = generate_index_comparison(df, quarters, value_column, categories,precovid_year,current_year)
 
     # Save or display the result
-    output_path = r"Excel_Templates\\Slide12\\Slide12.xlsx"
+    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide12\Slide12.xlsx"
     final_index_comparison.to_excel(output_path, index=False)
     # print(final_index_comparison)
+    print("Sheets exported successfully")
 
-categories = ['TEQUILA', 'GIN', 'WHISKEY IRISH', 'CORDIALS', 'VODKA', 'SINGLE MALT SCOTCH',
-              'RUM', 'NA WHISKEY', 'COGNAC', 'BLENDED SCOTCH']
-precovid_year=2019
-current_year=2024
-quarters = [1, 2, 3, 4]
-Slide12(df,precovid_year,current_year,quarters,categories)
+# categories = ['TEQUILA', 'GIN', 'WHISKEY IRISH', 'CORDIALS', 'VODKA', 'SINGLE MALT SCOTCH',
+#               'RUM', 'NA WHISKEY', 'COGNAC', 'BLENDED SCOTCH']
+# precovid_year=2019
+# current_year=2024
+# quarters = [1, 2, 3, 4]
+# df=pd.read_csv(r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\FY18-FY24 H2 Sellout.csv")
+
+# Slide12(df,precovid_year,current_year,quarters,categories)
