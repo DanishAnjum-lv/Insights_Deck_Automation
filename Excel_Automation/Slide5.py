@@ -4,7 +4,7 @@ from itertools import product
 
 
 # Helper function to calculate growth rate with special cases for TEQUILA and NA WHISKEY
-def calculate_growth_rate(df, year, quarters, manufacturer_supplier=None):
+def calculate_growth_rate(df, year, quarters,categories, manufacturer_supplier=None):
     filtered_df = df[(df['FISCAL YEAR'] == year) & (df['Quarter'].isin(quarters))]
     if manufacturer_supplier:
         filtered_df = filtered_df[filtered_df['MANUFACTURER_SUPPLIER'] == manufacturer_supplier]
@@ -24,23 +24,24 @@ def calculate_growth_rate(df, year, quarters, manufacturer_supplier=None):
     result = result.fillna(0)
     return result
 
-def calculate_growth_for_years(df, year, quarters):
+def calculate_growth_for_years(df, year, quarters,categories):
     growth_results = []
     
     for year in [year-1, year]:
-        all_totals_prev = calculate_growth_rate(df, year=year - 1, quarters=quarters)
-        all_totals_curr = calculate_growth_rate(df, year=year, quarters=quarters)
+        all_totals_prev = calculate_growth_rate(df, year=year - 1, quarters=quarters,categories=categories)
+        all_totals_curr = calculate_growth_rate(df, year=year, quarters=quarters,categories=categories)
         all_gr = ((all_totals_curr - all_totals_prev) / all_totals_prev).fillna(0) * 100
 
-        prusa_totals_prev = calculate_growth_rate(df, year=year - 1, quarters=quarters, manufacturer_supplier='PERNOD RICARD')
-        prusa_totals_curr = calculate_growth_rate(df, year=year, quarters=quarters, manufacturer_supplier='PERNOD RICARD')
+        prusa_totals_prev = calculate_growth_rate(df, year=year - 1, quarters=quarters, manufacturer_supplier='PERNOD RICARD',categories=categories)
+        prusa_totals_curr = calculate_growth_rate(df, year=year, quarters=quarters, manufacturer_supplier='PERNOD RICARD',categories=categories)
         prusa_gr = ((prusa_totals_curr - prusa_totals_prev) / prusa_totals_prev).fillna(0) * 100
 
         gtm = prusa_gr - all_gr
         growth_results.append(gtm)
 
     final_output_formatted = pd.DataFrame({
-        'Category': ['FY22', 'FY23'],
+        # 'Category': ['FY22', 'FY23'],
+        'Category': [f'FY{str(year-1)[-2:]}', f'FY{str(year)[-2:]}'],
         'Total Spirits': [
             growth_results[0]['Total Spirits'],
             growth_results[1]['Total Spirits']
@@ -59,8 +60,8 @@ def calculate_category_metrics(df, year, quarters, category):
     metrics = {}
 
     metrics['Share of PRUSA (TOTAL)'] = calculate_share_of_prusa(df, year, quarters, category)
-    metrics['FY23 MKT Growth'] = calculate_growth_rate1(df, year, quarters, category)
-    metrics['FY23 PRUSA Growth'] = calculate_growth_rate1(df, year, quarters, category, manufacturer_supplier='PERNOD RICARD')
+    metrics[f'FY{str(year)[-2:]} MKT Growth'] = calculate_growth_rate1(df, year, quarters, category)
+    metrics[f'FY{str(year)[-2:]} PRUSA Growth'] = calculate_growth_rate1(df, year, quarters, category, manufacturer_supplier='PERNOD RICARD')
     metrics['PRUSA Market Share (TOTAL)'] = calculate_prusa_market_share(df, year, quarters, category)
     
     return metrics
@@ -69,7 +70,8 @@ def calculate_category_metrics(df, year, quarters, category):
 def calculate_growth_rate1(df, year, quarters, category, manufacturer_supplier=None):
     current_value = calculate_total_value(df, year, quarters, category, manufacturer_supplier)
     previous_value = calculate_total_value(df, year - 1, quarters, category, manufacturer_supplier)
-    return ((current_value / previous_value - 1) * 100) if previous_value != 0 else 0  
+    growth_rate1 = ((current_value / previous_value - 1) * 100) if previous_value != 0 else 0
+    return f"{growth_rate1:.1f}%" 
 
 def calculate_share_of_prusa(df, year, quarters, category):
     prusa_value = calculate_total_value(df, year, quarters, category, manufacturer_supplier='PERNOD RICARD')
@@ -78,7 +80,8 @@ def calculate_share_of_prusa(df, year, quarters, category):
         (df['Quarter'].isin(quarters)) & 
         (df['MANUFACTURER_SUPPLIER'] == 'PERNOD RICARD')
     ]['total value'].sum()
-    return (prusa_value / all_value) if all_value != 0 else 0  
+    prusa_share = (prusa_value / all_value) if all_value != 0 else 0
+    return f"{prusa_share:.1f}%" 
 
 def calculate_total_value(df, year, quarters, category, manufacturer_supplier=None):
     filter_conditions = (
@@ -103,7 +106,8 @@ def calculate_total_value(df, year, quarters, category, manufacturer_supplier=No
 def calculate_prusa_market_share(df, year, quarters, category):
     prusa_value = calculate_total_value(df, year, quarters, category, manufacturer_supplier='PERNOD RICARD')
     total_value = calculate_total_value(df, year, quarters, category)
-    return (prusa_value / total_value) * 100 if total_value != 0 else 0  
+    market_share = (prusa_value / total_value) * 100 if total_value != 0 else 0
+    return f"{market_share:.1f}%" 
 
 def calculate_jameson_growth(df, year, quarters, brand='JAMESON'):
     jameson_categories = ['WHISKEY AMERICAN', 'WHISKEY CANADIAN', 'WHISKEY IRISH']
@@ -129,10 +133,17 @@ def calculate_jameson_growth(df, year, quarters, brand='JAMESON'):
 
 # Main function to execute all calculations and export results
 def Slide5(df, year, quarters,categories):
-    final_output_formatted = calculate_growth_for_years(df, year, quarters)
-    final_output = pd.DataFrame(columns=[ 
-        'Category', 'Share of PRUSA (TOTAL)', 'FY23 MKT Growth',
-        'FY23 PRUSA Growth', 'PRUSA Market Share (TOTAL)'
+    final_output_formatted = calculate_growth_for_years(df, year, quarters,categories)
+    # final_output = pd.DataFrame(columns=[ 
+    #     'Category', 'Share of PRUSA (TOTAL)', 'FY23 MKT Growth',
+    #     'FY23 PRUSA Growth', 'PRUSA Market Share (TOTAL)'
+    # ])
+    final_output = pd.DataFrame(columns=[
+    'Category',
+    'Share of PRUSA (TOTAL)',
+    f'FY{str(year)[-2:]} MKT Growth',
+    f'FY{str(year)[-2:]} PRUSA Growth',
+    'PRUSA Market Share (TOTAL)'
     ])
 
     for category in categories:
@@ -149,7 +160,7 @@ def Slide5(df, year, quarters,categories):
     jameson_output = calculate_jameson_growth(df, year, quarters)
 
     # Export to Excel
-    output_path = r"Excel_Templates\\Slide5\\Slide5.xlsx"
+    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide5\Slide5.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         final_output_formatted.to_excel(writer, sheet_name='Chart 1', index=False)
         final_output.to_excel(writer, sheet_name='Table 1', index=False)
@@ -161,12 +172,16 @@ def Slide5(df, year, quarters,categories):
 
 
 
-    # print("Sheets exported successfully!")
+    print("Sheets exported successfully!")
 
 # Call main function with your dataframe (df), year, and quarters
-year = 2023
-quarters = [1, 2, 3, 4]
-# Define the categories list
-categories = ['Total Spirits','WHISKEY IRISH', 'VODKA', 'CORDIALS', 'RUM', 'SINGLE MALT SCOTCH', 
-              'GIN', 'NA WHISKEY', 'TEQUILA', 'BLENDED SCOTCH', 'COGNAC', 'RTD']
-Slide5(df, year, quarters,categories)  # Uncomment and pass actual df when executing
+# year = 2023
+# quarters = [1, 2, 3, 4]
+# # Define the categories list
+# categories = ['Total Spirits','WHISKEY IRISH', 'VODKA', 'CORDIALS', 'RUM', 'SINGLE MALT SCOTCH', 
+#               'GIN', 'NA WHISKEY', 'TEQUILA', 'BLENDED SCOTCH', 'COGNAC', 'RTD']
+
+# df=pd.read_csv(r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\FY18-FY24 H2 Sellout.csv")
+
+# Slide5(df, year, quarters,categories)  # Uncomment and pass actual df when executing
+
