@@ -1,5 +1,5 @@
 import pandas as pd
-
+import numpy as np
 def calculate_totals(df, year, quarters):
     """Calculate total values and jumps for the specified year and the year before."""
     filtered_df = df[df['FISCAL YEAR'].isin([year, year - 1]) & df['Quarter'].isin(quarters)]
@@ -33,6 +33,22 @@ def prepare_output(brand_totals, totals, year, sort_order):
         'ALL OTHERS': [all_others_jump],
         f'FY{year}': [totals[f'FY{year}']]
     }
+
+
+
+    
+
+    # output = {
+    #     'Category': [' '],
+    #     f'FY{year - 1}': [int(totals[f'FY{year - 1}'] // 1_000_000)],
+    #     **{brand: [int(jump // 1_000_000)] for brand, jump in top_brands['Jump'].items()},
+    #     'ALL OTHERS': [int(all_others_jump // 1_000_000)],
+    #     f'FY{year}': [int(totals[f'FY{year}'] // 1_000_000)]
+    # }
+
+
+    
+
     return pd.DataFrame(output)
 
 def calculate_top_jumps(df, year, quarters, sort_order):
@@ -55,13 +71,15 @@ def Slide6(df,year,quarters):
     # print("\nTop 10 Losing Brands:")
     # print(losing_brands)
 
-    output_path = r"Excel_Templates\\Slide6\\Slide6.xlsx"
+    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide6\Slide6.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         winning_brands.to_excel(writer, sheet_name='Chart 1', index=False)
         losing_brands.to_excel(writer, sheet_name='Chart 2', index=False)
 
-    # print("Sheets exported successfully!")
+    print("Sheets exported successfully!")
 
-year = 2024
-quarters = [1, 2, 3, 4]
-Slide6(df,year,quarters)
+# year = 2024
+# quarters = [1, 2, 3, 4]
+
+# df=pd.read_csv(r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\FY18-FY24 H2 Sellout.csv")
+# Slide6(df,year,quarters)
