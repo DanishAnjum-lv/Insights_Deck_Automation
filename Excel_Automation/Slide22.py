@@ -1,4 +1,4 @@
-
+import pandas as pd
 def calculate_total_value(df, year, quarters, category=None, state=None, manufacturer_supplier=None):
     # Base filter conditions: fiscal year and quarters
     filter_conditions = (
@@ -109,14 +109,15 @@ def Slide22(df,year,quarters,categories):
     cdi_all_categories_prusa = calculate_cdi(df, year, quarters, all_prusa_categories,manufacturer_supplier='PERNOD RICARD')
     # print("CDI for All Categories PRUSA:\n", cdi_all_categories_prusa)
 
-    output_path = r"Excel_Templates\\Slide22\\Slide22.xlsx"
+    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide22\Slide22.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         cdi_prusa.to_excel(writer, sheet_name='Table 1', index=False)
         cdi_all_categories_prusa.to_excel(writer, sheet_name='All Categories', index=False)
 
-    # print("Sheets exported successfully!")
+    print("Sheets exported successfully!")
 
-categories = ['NA + IRISH', 'VODKA', 'RUM', 'CORDIALS', 'SINGLE MALT', 'COGNAC', 'US WHISKEY', 'TEQUILA']
-year = 2024
-quarters = [1, 2,3,4]
-Slide22(df,year,quarters,categories)
+# categories = ['NA + IRISH', 'VODKA', 'RUM', 'CORDIALS', 'SINGLE MALT', 'COGNAC', 'US WHISKEY', 'TEQUILA']
+# year = 2024
+# quarters = [1, 2,3,4]
+# df=pd.read_csv(r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\FY18-FY24 H2 Sellout.csv")
+# Slide22(df,year,quarters,categories)
