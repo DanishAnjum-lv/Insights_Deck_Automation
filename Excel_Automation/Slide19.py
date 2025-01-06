@@ -23,7 +23,7 @@ def get_top_states(df, current_year, quarters):
     return top_states
 
 # Function to calculate all indexes
-def calculate_indexes(df, geographies_to_consider):
+def calculate_indexes(df,precovid_year,current_year,quarters, geographies_to_consider):
     # Calculate indexes for 2019 and 2024 for top states
     index_2019_top = calculate_index(df, precovid_year, quarters, 'On Prem Value AP2', geographies_to_consider)
     index_2024_top = calculate_index(df, current_year, quarters, 'On Prem Value AP2', geographies_to_consider)
@@ -72,7 +72,7 @@ def calculate_indexes(df, geographies_to_consider):
     return final_df, all_index, prusa_index
 
 # Function to calculate growth drivers and decliners
-def calculate_growth(df, prusa_index, all_index, output_df):
+def calculate_growth(df,current_year, prusa_index, all_index, output_df):
     # Filter the data for PERNOD RICARD supplier
     df_pernod = df[df['MANUFACTURER_SUPPLIER'] == 'PERNOD RICARD']
 
@@ -183,15 +183,15 @@ def Slide19(df,precovid_year,current_year,quarters):
     top_states = get_top_states(df, current_year, quarters)
     
     # Step 2: Calculate the indexes
-    final_df, all_index, prusa_index = calculate_indexes(df, top_states)
+    final_df, all_index, prusa_index = calculate_indexes(df,precovid_year,current_year,quarters, top_states)
     
     # Step 3: Transform the output data
     output_df = transform_output(final_df)
 
-    growth_decliners, growth_drivers = calculate_growth(df, prusa_index, all_index, output_df)
+    growth_decliners, growth_drivers = calculate_growth(df,current_year, prusa_index, all_index, output_df)
     
     # Step 4: Export to Excel
-    output_path = r"Excel_Templates\\Slide19\\Slide19.xlsx"
+    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide19\Slide19.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         output_df.to_excel(writer, sheet_name='Chart 1', index=False)
         growth_decliners.to_excel(writer, sheet_name='growth_decliners', index=False)
@@ -200,11 +200,13 @@ def Slide19(df,precovid_year,current_year,quarters):
     # print(growth_decliners)
     # print(growth_drivers)
 
-    # print("Sheets exported successfully!")
+    print("Sheets exported successfully!")
 
 
 # Declare constants globally
-precovid_year = 2019
-current_year = 2024
-quarters = [1, 2, 3, 4]
-Slide19(df,precovid_year,current_year,quarters)
+# precovid_year = 2019
+# current_year = 2024
+# quarters = [1, 2, 3, 4]
+
+# df=pd.read_csv(r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\FY18-FY24 H2 Sellout.csv")
+# Slide19(df,precovid_year,current_year,quarters)
