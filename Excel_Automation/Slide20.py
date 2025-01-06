@@ -1,3 +1,6 @@
+import pandas as pd
+import numpy as np
+
 def calculate_bdi(df, year, quarters, brands, manufacturer_supplier):
     # Prepare results dictionary
     results = {}
@@ -69,15 +72,15 @@ def calculate_bdi(df, year, quarters, brands, manufacturer_supplier):
     bdi_table.reset_index(inplace=True)
 
     # Rename the first column to "Brand"
-    bdi_table.rename(columns={'index': 'Brand'}, inplace=True)
+    bdi_table.rename(columns={'index': 'PRUSA Brands'}, inplace=True)
 
     # Add the category dynamically to the "Brand" column
-    bdi_table['Brand'] = bdi_table['Brand'].apply(
+    bdi_table['PRUSA Brands'] = bdi_table['PRUSA Brands'].apply(
         lambda brand: f"{brand}\n({brand_category_mapping[brand].upper()})"
     )
 
     # Round numeric columns to integers and ensure no decimals
-    numeric_columns = bdi_table.columns.difference(['Brand'])
+    numeric_columns = bdi_table.columns.difference(['PRUSA Brands'])
     bdi_table[numeric_columns] = bdi_table[numeric_columns].round(0).astype(int)
 
     return bdi_table
@@ -162,15 +165,15 @@ def calculate_bdi_combined2(df, year, quarters, brands, manufacturer_supplier):
     bdi_table.reset_index(inplace=True)
 
     # Rename the first column to "Brand"
-    bdi_table.rename(columns={'index': 'Brand'}, inplace=True)
+    bdi_table.rename(columns={'index': 'PRUSA Brands'}, inplace=True)
 
     # Add the category dynamically to the "Brand" column
-    bdi_table['Brand'] = bdi_table['Brand'].apply(
+    bdi_table['PRUSA Brands'] = bdi_table['PRUSA Brands'].apply(
         lambda brand: f"{brand}\n({brand_category_mapping[brand].upper()})"
     )
 
     # Handle NaN/Inf values in numeric columns before rounding and casting
-    numeric_columns = bdi_table.columns.difference(['Brand'])
+    numeric_columns = bdi_table.columns.difference(['PRUSA Brands'])
     bdi_table[numeric_columns] = bdi_table[numeric_columns].fillna(0)  # Replace NaN with 0
     bdi_table[numeric_columns] = bdi_table[numeric_columns].replace([np.inf, -np.inf], 0)  # Replace Inf/-Inf with 0
     bdi_table[numeric_columns] = bdi_table[numeric_columns].round(0).astype(int)  # Round and convert to integers
@@ -185,17 +188,20 @@ def Slide20(df,year,quarters,brands):
     bdi_table2 = calculate_bdi_combined2(df, year, quarters, brands, manufacturer_supplier)
 
     # Remove duplicate "PRUSA TEQUILA" and "PRUSA RTDS" rows from bdi_table1
-    bdi_table1 = bdi_table1[~bdi_table1['Brand'].str.contains('PRUSA TEQUILA|PRUSA RTDS')]
+    bdi_table1 = bdi_table1[~bdi_table1['PRUSA Brands'].str.contains('PRUSA TEQUILA|PRUSA RTDS')]
 
     # Combine and return
     final_bdi_table = pd.concat([bdi_table1, bdi_table2], ignore_index=True)
 
     # print("Final BDI Table:\n", final_bdi_table)
 
-    output_path = r"Excel_Templates\\Slide20\\Slide20.xlsx"
+    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide20\Slide20.xlsx"
     final_bdi_table.to_excel(output_path,index=False)
+    print("Sheets exported successfully")
 
-year = 2024
-quarters = [1, 2, 3, 4]
-brands = ["JAMESON", "ABSOLUT", "MALIBU", "KAHLUA", "GLENLIVET", "MARTELL", "JEFFERSON'S WSKY","CHIVAS REGAL", "PRUSA TEQUILA", "PRUSA RTDS"]
-Slide20(df,year,quarters,brands)
+# year = 2024
+# quarters = [1, 2, 3, 4]
+# brands = ["JAMESON", "ABSOLUT", "MALIBU", "KAHLUA", "GLENLIVET", "MARTELL", "JEFFERSON'S WSKY","CHIVAS REGAL", "PRUSA TEQUILA", "PRUSA RTDS"]
+# df=pd.read_csv(r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\FY18-FY24 H2 Sellout.csv")
+
+# Slide20(df,year,quarters,brands)
