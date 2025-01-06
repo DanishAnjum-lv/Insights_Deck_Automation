@@ -4,7 +4,8 @@ def calculate_growth_rate(current_value, previous_value):
     """Calculate growth rate as ((FY24 / FY23) - 1) * 100."""
     if previous_value == 0:  # Avoid division by zero
         return 0
-    return ((current_value / previous_value) - 1) * 100
+    growth_rate = ((current_value / previous_value) - 1) * 100
+    return f"{growth_rate:.1f}"
 
 def calculate_category_growth_rates(df, year, quarters, categories, supplier=None):
     """Calculate growth rates for Off-Premise and On-Premise for the given categories."""
@@ -62,6 +63,9 @@ def calculate_category_growth_rates(df, year, quarters, categories, supplier=Non
     # Convert result to a DataFrame
     result_df = pd.DataFrame(result)
     result_df.set_index('Category', inplace=True)
+
+    # Ensure all numeric columns are converted to float to handle JSON serialization
+    result_df = result_df.astype(float)
     
     return result_df
 
@@ -254,8 +258,8 @@ import pandas as pd
 def calculate_market_share(df, year, quarters, subcategories, supplier='PERNOD RICARD'):
     
     result = {
-        'PRUSA': ['PRUSA Off-Prem Market Share', '(Chg vs Y.A)', 
-                   'PRUSA On-Prem Market Share', '(Chg vs Y.A)']
+        'PRUSA': ['PRUSA Off-Prem Market Share in sub-category', '(Chg vs Y.A)', 
+                   'PRUSA On-Prem Market Share in sub-category', '(Chg vs Y.A)']
     }
 
     # Filter data for the given quarters and fiscal year
@@ -317,7 +321,7 @@ def calculate_market_share(df, year, quarters, subcategories, supplier='PERNOD R
 
 def Slide23(df,year,quarters,categories):
 
-    categories = ['TEQUILA', 'ANEJO + OTHERS', 'BLANCO', 'MEZCAL', 'REPOSADO']
+    # categories = ['TEQUILA', 'ANEJO + OTHERS', 'BLANCO', 'MEZCAL', 'REPOSADO']
     
     result_df_all = calculate_category_growth_rates(df, year, quarters, categories)
     result_df_pr = calculate_category_growth_rates(df, year, quarters, categories, supplier='PERNOD RICARD')
@@ -358,7 +362,7 @@ def Slide23(df,year,quarters,categories):
     # print(result_df)
 
   
-    output_path = r"Excel_Templates\\Slide23\\Slide23.xlsx"
+    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide23\Slide23.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         result_df_all.to_excel(writer, sheet_name='TequilaValueGrowth')
         result_df_pr.to_excel(writer, sheet_name='PRUSATequilaValueGrowth')
@@ -370,11 +374,14 @@ def Slide23(df,year,quarters,categories):
         prusa_growth_rates.to_excel(writer, sheet_name='PRUSAGrowthRatesOfDrivers')
         
 
-    # print("Sheets exported successfully!")
+    print("Sheets exported successfully!")
 
-year=2024
-quarters=[1,2,3,4]
-Slide23(df,year,quarters,categories)
+# year=2024
+# quarters=[1,2,3,4]
+# categories = ['TEQUILA', 'ANEJO + OTHERS', 'BLANCO', 'MEZCAL', 'REPOSADO']
+
+# df=pd.read_csv(r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\FY18-FY24 H2 Sellout.csv")
+# Slide23(df,year,quarters,categories)
 
 
 
