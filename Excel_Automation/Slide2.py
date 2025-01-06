@@ -128,24 +128,34 @@ def Slide2(df,year,quarters,categories):
         return output_df['Category'].map(temp).fillna(0)
 
     # Add the contribution data to the output DataFrame
-    output_df['FY21'] = map_contributions(df_2021)
-    output_df['FY22'] = map_contributions(df_2022)
-    output_df['FY23 Total Mkt'] = map_contributions(df_2023)
-    output_df['FY22 On Prem'] = map_contributions(df_2022_on)
-    output_df['FY23 On Prem'] = map_contributions(df_2023_on)
-    output_df['FY22 Off Prem'] = map_contributions(df_2022_off)
-    output_df['FY23 Off Prem'] = map_contributions(df_2023_off)
+    output_df[f'FY{str(year-2)[-2:]}'] = map_contributions(df_2021)
+    output_df[f'FY{str(year-1)[-2:]}'] = map_contributions(df_2022)
+    output_df[f'FY{str(year)[-2:]} Total Mkt'] = map_contributions(df_2023)
+    output_df[f'FY{str(year-1)[-2:]} On Prem'] = map_contributions(df_2022_on)
+    output_df[f'FY{str(year)[-2:]} On Prem'] = map_contributions(df_2023_on)
+    output_df[f'FY{str(year-1)[-2:]} Off Prem'] = map_contributions(df_2022_off)
+    output_df[f'FY{str(year)[-2:]} Off Prem'] = map_contributions(df_2023_off)
+
 
     # Reorder columns if needed
-    output_df = output_df[['Category', 'FY22', 'FY23 Total Mkt',  'FY23 On Prem',  'FY23 Off Prem']]
+    output_df = output_df[
+    [
+        'Category',
+        f'FY{str(year-1)[-2:]}',                # FY22
+        f'FY{str(year)[-2:]} Total Mkt',        # FY23 Total Mkt
+        f'FY{str(year)[-2:]} On Prem',          # FY23 On Prem
+        f'FY{str(year)[-2:]} Off Prem'          # FY23 Off Prem
+    ]
+]
 
     # Calculate point changes using the separate function
     point_change_df = pd.DataFrame({'Category': categories})
 
-    point_change_df['FY22 - FY21'] = calculate_point_change(df_2022, df_2021, output_df)
-    point_change_df['FY23 Total Mkt - FY22'] = calculate_point_change(df_2023, df_2022, output_df)
-    point_change_df['FY23 On Prem - FY22 On Prem'] = calculate_point_change(df_2023_on, df_2022_on, output_df)
-    point_change_df['FY23 Off Prem - FY22 Off Prem'] = calculate_point_change(df_2023_off, df_2022_off, output_df)
+    point_change_df[f'FY{str(year-1)[-2:]} - FY{str(year-2)[-2:]}'] = calculate_point_change(df_2022, df_2021, output_df)
+    point_change_df[f'FY{str(year)[-2:]} Total Mkt - FY{str(year-1)[-2:]}'] = calculate_point_change(df_2023, df_2022, output_df)
+    point_change_df[f'FY{str(year)[-2:]} On Prem - FY{str(year-1)[-2:]} On Prem'] = calculate_point_change(df_2023_on, df_2022_on, output_df)
+    point_change_df[f'FY{str(year)[-2:]} Off Prem - FY{str(year-1)[-2:]} Off Prem'] = calculate_point_change(df_2023_off, df_2022_off, output_df)
+
 
     # Split the output_df into two DataFrames
     output_df_except_sp = output_df[output_df['Category'] != 'SP+'].reset_index(drop=True)
@@ -173,20 +183,25 @@ def Slide2(df,year,quarters,categories):
     def map_contributions1(df, year_column):
         return df[0]
 
-    growth_drivers_output_df['FY22'] = map_contributions1(df_2022_growth_drivers, 'FY22')
-    growth_drivers_output_df['FY23 Total Mkt'] = map_contributions1(df_2023_growth_drivers, 'FY23 Total Mkt')
-    growth_drivers_output_df['FY23 On Prem'] = map_contributions1(df_2023_on_growth_drivers, 'FY23 On Prem')
-    growth_drivers_output_df['FY23 Off Prem'] = map_contributions1(df_2023_off_growth_drivers, 'FY23 Off Prem')
-
     growth_decliners_output_df = pd.DataFrame({'Category': categories})
 
-    growth_decliners_output_df['FY22'] = map_contributions1(df_2022_growth_decliners, 'FY22')
-    growth_decliners_output_df['FY23 Total Mkt'] = map_contributions1(df_2023_growth_decliners, 'FY23 Total Mkt')
-    growth_decliners_output_df['FY23 On Prem'] = map_contributions1(df_2023_on_growth_decliners, 'FY23 On Prem')
-    growth_decliners_output_df['FY23 Off Prem'] = map_contributions1(df_2023_off_growth_decliners, 'FY23 Off Prem')
+# Dynamically add contributions for growth drivers
+    growth_drivers_output_df[f'FY{str(year-1)[-2:]}'] = map_contributions1(df_2022_growth_drivers, f'FY{str(year-1)[-2:]}')
+    growth_drivers_output_df[f'FY{str(year)[-2:]} Total Mkt'] = map_contributions1(df_2023_growth_drivers, f'FY{str(year)[-2:]} Total Mkt')
+    growth_drivers_output_df[f'FY{str(year)[-2:]} On Prem'] = map_contributions1(df_2023_on_growth_drivers, f'FY{str(year)[-2:]} On Prem')
+    growth_drivers_output_df[f'FY{str(year)[-2:]} Off Prem'] = map_contributions1(df_2023_off_growth_drivers, f'FY{str(year)[-2:]} Off Prem')
+
+    # Dynamically add contributions for growth decliners
+    growth_decliners_output_df[f'FY{str(year-1)[-2:]}'] = map_contributions1(df_2022_growth_decliners, f'FY{str(year-1)[-2:]}')
+    growth_decliners_output_df[f'FY{str(year)[-2:]} Total Mkt'] = map_contributions1(df_2023_growth_decliners, f'FY{str(year)[-2:]} Total Mkt')
+    growth_decliners_output_df[f'FY{str(year)[-2:]} On Prem'] = map_contributions1(df_2023_on_growth_decliners, f'FY{str(year)[-2:]} On Prem')
+    growth_decliners_output_df[f'FY{str(year)[-2:]} Off Prem'] = map_contributions1(df_2023_off_growth_decliners, f'FY{str(year)[-2:]} Off Prem')
+
+
 
     # Export the results to Excel
-    output_path = r"Excel_Templates\\Slide2\\Slide2.xlsx"
+    # output_path = r"Excel_Templates\\Slide2\\Slide2.xlsx"
+    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide2\Slide2.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         output_df_except_sp.to_excel(writer, sheet_name='Chart 1', index=False)
         output_df_sp_only.to_excel(writer, sheet_name='SP+', index=False)
@@ -195,15 +210,16 @@ def Slide2(df,year,quarters,categories):
         growth_decliners_output_df.to_excel(writer, sheet_name='Growth Decliners', index=False)
     # print(output_df_except_sp)
     # print(output_df_sp_only)
-    # print(point_change_df)
+    # print(point_change_df)              
     # print(growth_drivers_output_df)
     # print(growth_decliners_output_df)
 
-    # print("Sheets exported successfully!")
+    print("Sheets exported successfully!")
 
 # Declare variables outside the functions
-year = 2023
-quarters = [1, 2, 3, 4]
-categories = ['ULTRA', 'SUPER', 'PREMIUM', 'MID', 'VALUE', 'SP+']
-# Call the function to process the data
-Slide2(df,year,quarters,categories)
+# year = 2023
+# quarters = [1, 2, 3, 4]
+# categories = ['ULTRA', 'SUPER', 'PREMIUM', 'MID', 'VALUE', 'SP+']
+# # Call the function to process the data
+# df=pd.read_csv(r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\FY18-FY24 H2 Sellout.csv")
+# Slide2(df,year,quarters,categories)
