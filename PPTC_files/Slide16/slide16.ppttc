@@ -1,0 +1,202 @@
+[
+    {
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide16.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "Total US"
+                        },
+                        {
+                            "string": "CA"
+                        },
+                        {
+                            "string": "FL"
+                        },
+                        {
+                            "string": "TX"
+                        },
+                        {
+                            "string": "NY"
+                        },
+                        {
+                            "string": "IL"
+                        },
+                        {
+                            "string": "NJ"
+                        },
+                        {
+                            "string": "MI"
+                        },
+                        {
+                            "string": "GA"
+                        },
+                        {
+                            "string": "OH"
+                        },
+                        {
+                            "string": "PA"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "On-prem value growth"
+                        },
+                        {
+                            "number": 0.74
+                        },
+                        {
+                            "number": -3.26
+                        },
+                        {
+                            "number": -5.12
+                        },
+                        {
+                            "number": -2.07
+                        },
+                        {
+                            "number": 0.74
+                        },
+                        {
+                            "number": -1.47
+                        },
+                        {
+                            "number": 0.57
+                        },
+                        {
+                            "number": 1.88
+                        },
+                        {
+                            "number": -4.17
+                        },
+                        {
+                            "number": -0.47
+                        },
+                        {
+                            "number": 0.3
+                        }
+                    ],
+                    [
+                        {
+                            "string": "On-prem volume growth"
+                        },
+                        {
+                            "number": -0.57
+                        },
+                        {
+                            "number": -5.87
+                        },
+                        {
+                            "number": 0.72
+                        },
+                        {
+                            "number": -0.22
+                        },
+                        {
+                            "number": -4.26
+                        },
+                        {
+                            "number": -1.89
+                        },
+                        {
+                            "number": 0.1
+                        },
+                        {
+                            "number": -1.98
+                        },
+                        {
+                            "number": -3.76
+                        },
+                        {
+                            "number": -4.68
+                        },
+                        {
+                            "number": -4.97
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+]

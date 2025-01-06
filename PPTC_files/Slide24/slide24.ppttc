@@ -1,0 +1,222 @@
+[
+    {
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide24.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "CA"
+                        },
+                        {
+                            "string": "TX"
+                        },
+                        {
+                            "string": "FL"
+                        },
+                        {
+                            "string": "NY"
+                        },
+                        {
+                            "string": "GA"
+                        },
+                        {
+                            "string": "MI"
+                        },
+                        {
+                            "string": "OH"
+                        },
+                        {
+                            "string": "NC"
+                        },
+                        {
+                            "string": "CO"
+                        },
+                        {
+                            "string": "NJ"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "Market"
+                        },
+                        {
+                            "number": 9.44
+                        },
+                        {
+                            "number": 2.47
+                        },
+                        {
+                            "number": 6.63
+                        },
+                        {
+                            "number": 12.92
+                        },
+                        {
+                            "number": -0.53
+                        },
+                        {
+                            "number": 12.69
+                        },
+                        {
+                            "number": 3.83
+                        },
+                        {
+                            "number": 13.9
+                        },
+                        {
+                            "number": 0.32
+                        },
+                        {
+                            "number": 6.79
+                        }
+                    ],
+                    [
+                        {
+                            "string": "PRUSA"
+                        },
+                        {
+                            "number": 5.17
+                        },
+                        {
+                            "number": 1.07
+                        },
+                        {
+                            "number": -14.76
+                        },
+                        {
+                            "number": -17.03
+                        },
+                        {
+                            "number": -28.82
+                        },
+                        {
+                            "number": -27.13
+                        },
+                        {
+                            "number": -17.7
+                        },
+                        {
+                            "number": -1.49
+                        },
+                        {
+                            "number": -1.31
+                        },
+                        {
+                            "number": -5.71
+                        }
+                    ],
+                    [
+                        {
+                            "string": "PRUSA (Excl Avion)"
+                        },
+                        {
+                            "number": 12.13
+                        },
+                        {
+                            "number": 1.29
+                        },
+                        {
+                            "number": -12.49
+                        },
+                        {
+                            "number": -14.85
+                        },
+                        {
+                            "number": -17.68
+                        },
+                        {
+                            "number": -11.49
+                        },
+                        {
+                            "number": 10.89
+                        },
+                        {
+                            "number": 12.79
+                        },
+                        {
+                            "number": 1.9
+                        },
+                        {
+                            "number": -0.06
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+]

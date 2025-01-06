@@ -1,0 +1,369 @@
+[
+    {
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide7.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "FY2023"
+                        },
+                        {
+                            "string": "DON JULIO"
+                        },
+                        {
+                            "string": "HIGH NOON COCKTAIL"
+                        },
+                        {
+                            "string": "OLE SMOKY CORDIAL"
+                        },
+                        {
+                            "string": "CLASE AZUL TEQUILA"
+                        },
+                        {
+                            "string": "BLANTON"
+                        },
+                        {
+                            "string": "LUNAZUL TEQUILA"
+                        },
+                        {
+                            "string": "SURFSIDE COCKTAIL"
+                        },
+                        {
+                            "string": "ESPOLON"
+                        },
+                        {
+                            "string": "TITO'S VODKA"
+                        },
+                        {
+                            "string": "BUFFALO TRACE"
+                        },
+                        {
+                            "string": "ALL OTHERS"
+                        },
+                        {
+                            "string": "FY2024"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": " "
+                        },
+                        {
+                            "number": 50600353175.39
+                        },
+                        {
+                            "number": 271302852.23
+                        },
+                        {
+                            "number": 231654872.41
+                        },
+                        {
+                            "number": 78533897.93
+                        },
+                        {
+                            "number": 75805907.32
+                        },
+                        {
+                            "number": 75381042.23
+                        },
+                        {
+                            "number": 68024989.69
+                        },
+                        {
+                            "number": 66171631.19
+                        },
+                        {
+                            "number": 63851052.49
+                        },
+                        {
+                            "number": 55282312.17
+                        },
+                        {
+                            "number": 45364676.64
+                        },
+                        {
+                            "number": -911355423.85
+                        },
+                        {
+                            "number": 50720370985.83
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            },
+            {
+                "name": "Chart2",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "FY2023"
+                        },
+                        {
+                            "string": "DON JULIO"
+                        },
+                        {
+                            "string": "HIGH NOON COCKTAIL"
+                        },
+                        {
+                            "string": "OLE SMOKY CORDIAL"
+                        },
+                        {
+                            "string": "CLASE AZUL TEQUILA"
+                        },
+                        {
+                            "string": "BLANTON"
+                        },
+                        {
+                            "string": "LUNAZUL TEQUILA"
+                        },
+                        {
+                            "string": "SURFSIDE COCKTAIL"
+                        },
+                        {
+                            "string": "ESPOLON"
+                        },
+                        {
+                            "string": "TITO'S VODKA"
+                        },
+                        {
+                            "string": "BUFFALO TRACE"
+                        },
+                        {
+                            "string": "ALL OTHERS"
+                        },
+                        {
+                            "string": "FY2024"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": " "
+                        },
+                        {
+                            "number": 12395703800.88
+                        },
+                        {
+                            "number": 79378282.97
+                        },
+                        {
+                            "number": 41699378.68
+                        },
+                        {
+                            "number": 26019497.83
+                        },
+                        {
+                            "number": 18405685.7
+                        },
+                        {
+                            "number": 17072383.29
+                        },
+                        {
+                            "number": 16354073.49
+                        },
+                        {
+                            "number": 15733752.33
+                        },
+                        {
+                            "number": 14380919.99
+                        },
+                        {
+                            "number": 13472110.01
+                        },
+                        {
+                            "number": 13250812.65
+                        },
+                        {
+                            "number": -163457727.06
+                        },
+                        {
+                            "number": 12488012970.75
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+]

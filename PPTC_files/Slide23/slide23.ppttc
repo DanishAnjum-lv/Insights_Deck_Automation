@@ -1,0 +1,217 @@
+[
+    {
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide23.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "TEQUILA"
+                        },
+                        {
+                            "string": "ANEJO + OTHERS"
+                        },
+                        {
+                            "string": "BLANCO"
+                        },
+                        {
+                            "string": "MEZCAL"
+                        },
+                        {
+                            "string": "REPOSADO"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "Off-Premise"
+                        },
+                        {
+                            "number": 7.2
+                        },
+                        {
+                            "number": -2.7
+                        },
+                        {
+                            "number": 2.7
+                        },
+                        {
+                            "number": -3.9
+                        },
+                        {
+                            "number": 24.7
+                        }
+                    ],
+                    [
+                        {
+                            "string": "On-Premise"
+                        },
+                        {
+                            "number": 4.3
+                        },
+                        {
+                            "number": -4.5
+                        },
+                        {
+                            "number": -0.5
+                        },
+                        {
+                            "number": 26.5
+                        },
+                        {
+                            "number": 23.0
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            },
+            {
+                "name": "Chart2",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "TEQUILA"
+                        },
+                        {
+                            "string": "ANEJO + OTHERS"
+                        },
+                        {
+                            "string": "BLANCO"
+                        },
+                        {
+                            "string": "MEZCAL"
+                        },
+                        {
+                            "string": "REPOSADO"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "Off-Premise"
+                        },
+                        {
+                            "number": -10.4
+                        },
+                        {
+                            "number": -34.0
+                        },
+                        {
+                            "number": -9.3
+                        },
+                        {
+                            "number": 0.9
+                        },
+                        {
+                            "number": -3.4
+                        }
+                    ],
+                    [
+                        {
+                            "string": "On-Premise"
+                        },
+                        {
+                            "number": -1.9
+                        },
+                        {
+                            "number": -9.5
+                        },
+                        {
+                            "number": -6.6
+                        },
+                        {
+                            "number": -1.3
+                        },
+                        {
+                            "number": 20.6
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+]

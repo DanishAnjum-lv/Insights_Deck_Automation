@@ -1,0 +1,217 @@
+[
+    {
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide5.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "Total Spirits"
+                        },
+                        {
+                            "string": "WHISKEY IRISH"
+                        },
+                        {
+                            "string": "VODKA"
+                        },
+                        {
+                            "string": "CORDIALS"
+                        },
+                        {
+                            "string": "RUM"
+                        },
+                        {
+                            "string": "SINGLE MALT SCOTCH"
+                        },
+                        {
+                            "string": "GIN"
+                        },
+                        {
+                            "string": "NA WHISKEY"
+                        },
+                        {
+                            "string": "TEQUILA"
+                        },
+                        {
+                            "string": "BLENDED SCOTCH"
+                        },
+                        {
+                            "string": "COGNAC"
+                        },
+                        {
+                            "string": "RTD"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "FY22"
+                        },
+                        {
+                            "number": 0.28
+                        },
+                        {
+                            "number": 0.5
+                        },
+                        {
+                            "number": -8.17
+                        },
+                        {
+                            "number": 1.0
+                        },
+                        {
+                            "number": 4.8
+                        },
+                        {
+                            "number": 2.05
+                        },
+                        {
+                            "number": -9.7
+                        },
+                        {
+                            "number": 12.12
+                        },
+                        {
+                            "number": -12.89
+                        },
+                        {
+                            "number": 0.48
+                        },
+                        {
+                            "number": 31.41
+                        },
+                        {
+                            "number": 127.82
+                        }
+                    ],
+                    [
+                        {
+                            "string": "FY23"
+                        },
+                        {
+                            "number": -2.66
+                        },
+                        {
+                            "number": 2.3
+                        },
+                        {
+                            "number": -4.1
+                        },
+                        {
+                            "number": -1.77
+                        },
+                        {
+                            "number": 3.49
+                        },
+                        {
+                            "number": 0.48
+                        },
+                        {
+                            "number": -2.58
+                        },
+                        {
+                            "number": -2.33
+                        },
+                        {
+                            "number": -14.9
+                        },
+                        {
+                            "number": -8.64
+                        },
+                        {
+                            "number": -4.62
+                        },
+                        {
+                            "number": -0.08
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+]

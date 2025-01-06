@@ -1,0 +1,148 @@
+[
+    {
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide2.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "FY22"
+                        },
+                        {
+                            "string": "FY23 Total Mkt"
+                        },
+                        {
+                            "string": "FY23 On Prem"
+                        },
+                        {
+                            "string": "FY23 Off Prem"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "ULTRA"
+                        },
+                        {
+                            "number": 13.13
+                        },
+                        {
+                            "number": 13.64
+                        },
+                        {
+                            "number": 12.43
+                        },
+                        {
+                            "number": 14.05
+                        }
+                    ],
+                    [
+                        {
+                            "string": "SUPER"
+                        },
+                        {
+                            "number": 27.86
+                        },
+                        {
+                            "number": 26.84
+                        },
+                        {
+                            "number": 28.44
+                        },
+                        {
+                            "number": 26.32
+                        }
+                    ],
+                    [
+                        {
+                            "string": "PREMIUM"
+                        },
+                        {
+                            "number": 31.25
+                        },
+                        {
+                            "number": 31.54
+                        },
+                        {
+                            "number": 37.26
+                        },
+                        {
+                            "number": 30.03
+                        }
+                    ],
+                    [
+                        {
+                            "string": "MID"
+                        },
+                        {
+                            "number": 22.42
+                        },
+                        {
+                            "number": 22.3
+                        },
+                        {
+                            "number": 15.83
+                        },
+                        {
+                            "number": 23.67
+                        }
+                    ],
+                    [
+                        {
+                            "string": "VALUE"
+                        },
+                        {
+                            "number": 5.34
+                        },
+                        {
+                            "number": 5.69
+                        },
+                        {
+                            "number": 6.04
+                        },
+                        {
+                            "number": 5.93
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+]

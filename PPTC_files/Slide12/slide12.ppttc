@@ -1,0 +1,202 @@
+[
+    {
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide12.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "Total Spirits"
+                        },
+                        {
+                            "string": "TEQUILA"
+                        },
+                        {
+                            "string": "GIN"
+                        },
+                        {
+                            "string": "WHISKEY IRISH"
+                        },
+                        {
+                            "string": "CORDIALS"
+                        },
+                        {
+                            "string": "VODKA"
+                        },
+                        {
+                            "string": "SINGLE MALT SCOTCH"
+                        },
+                        {
+                            "string": "RUM"
+                        },
+                        {
+                            "string": "NA WHISKEY"
+                        },
+                        {
+                            "string": "COGNAC"
+                        },
+                        {
+                            "string": "BLENDED SCOTCH"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "Market"
+                        },
+                        {
+                            "number": 93.44
+                        },
+                        {
+                            "number": 79.97
+                        },
+                        {
+                            "number": 105.87
+                        },
+                        {
+                            "number": 99.67
+                        },
+                        {
+                            "number": 99.55
+                        },
+                        {
+                            "number": 99.76
+                        },
+                        {
+                            "number": 95.96
+                        },
+                        {
+                            "number": 102.59
+                        },
+                        {
+                            "number": 89.37
+                        },
+                        {
+                            "number": 81.45
+                        },
+                        {
+                            "number": 81.57
+                        }
+                    ],
+                    [
+                        {
+                            "string": "PRUSA"
+                        },
+                        {
+                            "number": 96.09
+                        },
+                        {
+                            "number": 91.15
+                        },
+                        {
+                            "number": 106.21
+                        },
+                        {
+                            "number": 99.95
+                        },
+                        {
+                            "number": 109.27
+                        },
+                        {
+                            "number": 83.59
+                        },
+                        {
+                            "number": 85.37
+                        },
+                        {
+                            "number": 110.77
+                        },
+                        {
+                            "number": 151.9
+                        },
+                        {
+                            "number": 74.74
+                        },
+                        {
+                            "number": 74.49
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+]

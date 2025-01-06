@@ -1,0 +1,202 @@
+[
+    {
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide19.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "Total US"
+                        },
+                        {
+                            "string": "CA"
+                        },
+                        {
+                            "string": "FL"
+                        },
+                        {
+                            "string": "TX"
+                        },
+                        {
+                            "string": "NY"
+                        },
+                        {
+                            "string": "IL"
+                        },
+                        {
+                            "string": "NJ"
+                        },
+                        {
+                            "string": "MI"
+                        },
+                        {
+                            "string": "GA"
+                        },
+                        {
+                            "string": "OH"
+                        },
+                        {
+                            "string": "PA"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "Market"
+                        },
+                        {
+                            "number": 93.44
+                        },
+                        {
+                            "number": 99.24
+                        },
+                        {
+                            "number": 79.61
+                        },
+                        {
+                            "number": 98.61
+                        },
+                        {
+                            "number": 123.68
+                        },
+                        {
+                            "number": 115.17
+                        },
+                        {
+                            "number": 84.91
+                        },
+                        {
+                            "number": 89.03
+                        },
+                        {
+                            "number": 85.43
+                        },
+                        {
+                            "number": 82.15
+                        },
+                        {
+                            "number": 80.02
+                        }
+                    ],
+                    [
+                        {
+                            "string": "PRUSA"
+                        },
+                        {
+                            "number": 96.09
+                        },
+                        {
+                            "number": 105.91
+                        },
+                        {
+                            "number": 84.78
+                        },
+                        {
+                            "number": 107.31
+                        },
+                        {
+                            "number": 103.2
+                        },
+                        {
+                            "number": 108.59
+                        },
+                        {
+                            "number": 96.81
+                        },
+                        {
+                            "number": 84.6
+                        },
+                        {
+                            "number": 92.99
+                        },
+                        {
+                            "number": 80.75
+                        },
+                        {
+                            "number": 79.09
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+]
