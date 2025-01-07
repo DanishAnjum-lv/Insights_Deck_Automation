@@ -111,7 +111,7 @@ def Slide21(df,year,quarters,categories):
     cdi_all_categories_all_suppliers = calculate_cdi(df, year, quarters, all_categories)
     # print("CDI for All Categories and All Suppliers:\n", cdi_all_categories_all_suppliers)
 
-    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide21\Slide21.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide21\Slide21.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         cdi_all_suppliers.to_excel(writer, sheet_name='Table 1', index=False)
         cdi_all_categories_all_suppliers.to_excel(writer, sheet_name='All Categories', index=False)
