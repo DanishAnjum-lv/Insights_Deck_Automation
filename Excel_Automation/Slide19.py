@@ -191,8 +191,7 @@ def Slide19(df,precovid_year,current_year,quarters):
     growth_decliners, growth_drivers = calculate_growth(df,current_year, prusa_index, all_index, output_df)
     
     # Step 4: Export to Excel
-    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide19\Slide19.xlsx"
-    with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide19\Slide19.xlsx"
         output_df.to_excel(writer, sheet_name='Chart 1', index=False)
         growth_decliners.to_excel(writer, sheet_name='growth_decliners', index=False)
         growth_drivers.to_excel(writer, sheet_name='growth_drivers', index=False)
