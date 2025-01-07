@@ -195,7 +195,7 @@ def Slide20(df,year,quarters,brands):
 
     # print("Final BDI Table:\n", final_bdi_table)
 
-    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide20\Slide20.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide20\Slide20.xlsx"
     final_bdi_table.to_excel(output_path,index=False)
     print("Sheets exported successfully")
 
