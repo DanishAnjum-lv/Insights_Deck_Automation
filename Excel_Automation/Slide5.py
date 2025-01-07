@@ -160,7 +160,7 @@ def Slide5(df, year, quarters,categories):
     jameson_output = calculate_jameson_growth(df, year, quarters)
 
     # Export to Excel
-    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide5\Slide5.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide5\Slide5.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         final_output_formatted.to_excel(writer, sheet_name='Chart 1', index=False)
         final_output.to_excel(writer, sheet_name='Table 1', index=False)
