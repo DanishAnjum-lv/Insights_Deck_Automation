@@ -103,13 +103,13 @@ def calculate_supplier_value_growth_premise_type(df, year_current, year_previous
     final_output.rename(columns={'index': 'Supplier'}, inplace=True)
     
     # Pivot the table to make rows as columns and vice versa
-    pivoted_output = final_output.set_index('Supplier').T
+    # pivoted_output = final_output.set_index('Supplier').T
     
-    # Add headers to distinguish growth metrics
-    pivoted_output.index.name = "Metric Type"
+    # # Add headers to distinguish growth metrics
+    # pivoted_output.index.name = "Metric Type"
     # pivoted_output.reset_index(inplace=True)
     
-    return pivoted_output
+    return final_output
 
 def top_growth_contributors(df, current_year, prev_year,supplier_list):
     """
@@ -172,8 +172,16 @@ def top_growth_contributors(df, current_year, prev_year,supplier_list):
 
     return top_growth_contributors
 
-def Slide3(df,supplier_list,current_year,prev_year):
-    output_file = r"Excel_Templates\\Slide3\\Slide3.xlsx"
+def Slide3(df,current_year):
+    output_file = r"Insights_Deck_Automation\Excel_Templates\Slide3\Slide3.xlsx"
+    prev_year = current_year-1
+
+    supplier_list = [
+    "DIAGEO", "SAZERAC", "BACARDI", "BEAM SUNTORY", "PERNOD RICARD", 
+    "BROWN-FORMAN", "MOET & HENNESSY", "PROXIMO", "FIFTH GENERATION", 
+    "E&J GALLO", "REMY COINTREAU", "CONSTELLATION"
+]
+
     volume_value_growth = calculate_filtered_volume_value_growth(
         df, 
         current_year, 
@@ -193,7 +201,7 @@ def Slide3(df,supplier_list,current_year,prev_year):
     growth_contributers= top_growth_contributors(df, current_year, prev_year,supplier_list=supplier_list)
     
     # Save the output to an Excel file with two sheets
-    output_path = r"Excel_Templates\\Slide3\\Slide3.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide3\Slide3.xlsx"
     with pd.ExcelWriter(output_path) as writer:
         volume_value_growth.to_excel(writer, sheet_name='Chart 1')
         value_growth_premise.to_excel(writer, sheet_name='Table 1')
@@ -204,14 +212,11 @@ def Slide3(df,supplier_list,current_year,prev_year):
 
 # Usage example
 # file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY18-FY24 H2 Sellout.csv"
-supplier_list = [
-    "DIAGEO", "SAZERAC", "BACARDI", "BEAM SUNTORY", "PERNOD RICARD", 
-    "BROWN-FORMAN", "MOET & HENNESSY", "PROXIMO", "FIFTH GENERATION", 
-    "E&J GALLO", "REMY COINTREAU", "CONSTELLATION"
-]
 
-current_year=2024, 
-prev_year=2023,
+
+# current_year=2024, 
+# prev_year=2023,
 
 # df = pd.read_csv(file_path)
-Slide3(df,supplier_list,current_year,prev_year)
+# df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
+# Slide3(df,supplier_list,current_year,prev_year)
