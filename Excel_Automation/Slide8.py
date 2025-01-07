@@ -81,7 +81,7 @@ def Slide8(df, year, quarters):
     final_output = final_output.sort_values(by='Brand').reset_index(drop=True)
     
     # Save to Excel
-    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide8\Slide8.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide8\Slide8.xlsx"
     final_output.to_excel(output_path, index=False)
     print('Sheets exported successfully!')
 
