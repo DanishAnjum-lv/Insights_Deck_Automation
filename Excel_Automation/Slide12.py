@@ -91,7 +91,7 @@ def Slide12(df,precovid_year,current_year,quarters,categories):
     final_index_comparison = generate_index_comparison(df, quarters, value_column, categories,precovid_year,current_year)
 
     # Save or display the result
-    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide12\Slide12.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide12\Slide12.xlsx"
     final_index_comparison.to_excel(output_path, index=False)
     # print(final_index_comparison)
     print("Sheets exported successfully")
