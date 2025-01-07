@@ -71,7 +71,7 @@ def Slide6(df,year,quarters):
     # print("\nTop 10 Losing Brands:")
     # print(losing_brands)
 
-    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide6\Slide6.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide6\Slide6.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         winning_brands.to_excel(writer, sheet_name='Chart 1', index=False)
         losing_brands.to_excel(writer, sheet_name='Chart 2', index=False)
