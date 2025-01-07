@@ -109,7 +109,7 @@ def Slide22(df,year,quarters,categories):
     cdi_all_categories_prusa = calculate_cdi(df, year, quarters, all_prusa_categories,manufacturer_supplier='PERNOD RICARD')
     # print("CDI for All Categories PRUSA:\n", cdi_all_categories_prusa)
 
-    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide22\Slide22.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide22\Slide22.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         cdi_prusa.to_excel(writer, sheet_name='Table 1', index=False)
         cdi_all_categories_prusa.to_excel(writer, sheet_name='All Categories', index=False)
