@@ -11,7 +11,7 @@ from pptx import Presentation
 import sys
 import warnings
 warnings.filterwarnings("ignore")
-sys.path.append("C:/Users/danish.shaik.lv/Documents/PRUSA FY24 H2/Insights Deck Automation/Insights_Deck_Automation")
+# sys.path.append("C:/Users/danish.shaik.lv/Documents/PRUSA FY24 H2/Insights Deck Automation/Insights_Deck_Automation")
 
 from Excel_Automation.Slide20 import *
 # from Json_Automation.Slide5 import *
@@ -19,9 +19,9 @@ from Non_Thinkcell_Automation.Slide20 import *
 
 
 
-def run_thinkcell_cli(ppttc_file, output_pptx,ppttc_local_location):
+def run_thinkcell_cli(base_path,ppttc_file, output_pptx,ppttc_local_location):
     command = [
-        "C:\\Users\\danish.shaik.lv\\think-cell\\ppttc.exe", "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPTC_files\\Slide20\\slide20.ppttc", '-o', "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\Output_PPTs\\Slide20\\slide20.pptx"]
+        ppttc_local_location, base_path+"Insights_Deck_Automation\\PPTC_files\\Slide20\\slide20.ppttc", '-o', base_path+"Insights_Deck_Automation\\Output_PPTs\\Slide20\\slide20.pptx"]
     print("Here is the Command:", command) 
     # Execute the command using subprocess.
     try:
@@ -34,7 +34,7 @@ def run_thinkcell_cli(ppttc_file, output_pptx,ppttc_local_location):
         print("Standard Error:", e.stderr)
 
 
-def automate_slide_20(df,year,quarters,brands,template_path,ppttc_local_location):
+def automate_slide_20(df,year,quarters,brands,ppttc_local_location,base_path):
     
     # 1. Logically the first step would be to prepare the data for Slide 1 - this line prepares the excel sheets needed for the the data filling work
     Slide20(df,year,quarters,brands)
@@ -46,21 +46,21 @@ def automate_slide_20(df,year,quarters,brands,template_path,ppttc_local_location
     # run_thinkcell_cli("C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPTC_files\\Slide20\\slide20.ppttc","C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\Output_PPTs\\Slide20\\slide20.pptx",ppttc_local_location)
     
     # 4. Run the non thinkcell charts data filling 
-    fill_non_think_cell_data_slide20("C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide20.pptx","C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\Output_PPTs\\Slide20\\slide20.pptx")
+    fill_non_think_cell_data_slide20(base_path+"Insights_Deck_Automation\\PPT_Templates\\Slide20.pptx",base_path+"Insights_Deck_Automation\\Output_PPTs\\Slide20\\slide20.pptx")
+    return 0
+
+
+# ppttc_local_location = "C:\\Users\\danish.shaik.lv\\think-cell\\ppttc.exe"
+
+
+# template_path = "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide20.pptx"
 
 
 
-ppttc_local_location = "C:\\Users\\danish.shaik.lv\\think-cell\\ppttc.exe"
 
+# year = 2024
+# quarters = [1, 2, 3, 4]
+# brands = ["JAMESON", "ABSOLUT", "MALIBU", "KAHLUA", "GLENLIVET", "MARTELL", "JEFFERSON'S WSKY","CHIVAS REGAL", "PRUSA TEQUILA", "PRUSA RTDS"]
+# df=pd.read_csv(r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\FY18-FY24 H2 Sellout.csv")
 
-template_path = "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide20.pptx"
-
-
-
-
-year = 2024
-quarters = [1, 2, 3, 4]
-brands = ["JAMESON", "ABSOLUT", "MALIBU", "KAHLUA", "GLENLIVET", "MARTELL", "JEFFERSON'S WSKY","CHIVAS REGAL", "PRUSA TEQUILA", "PRUSA RTDS"]
-df=pd.read_csv(r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\FY18-FY24 H2 Sellout.csv")
-
-automate_slide_20(df,year,quarters,brands,template_path,ppttc_local_location)
+# automate_slide_20(df,year,quarters,brands,template_path,ppttc_local_location)
