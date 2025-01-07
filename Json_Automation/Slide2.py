@@ -9,7 +9,8 @@ from pptx import Presentation
 
 def retrieve_relevant_data(): 
 
-    input_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide2\Slide2.xlsx"
+    input_path = r"Insights_Deck_Automation\Excel_Templates\Slide2\Slide2.xlsx"
+
 
     # Load all sheets into a dictionary of DataFrames
     dataframes = pd.read_excel(input_path, sheet_name=None, engine='openpyxl')
@@ -68,7 +69,7 @@ def Slide2_json_generation(template_path):
     
     # storing the ppttc file for later use
     
-    with open(r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\PPTC_files\Slide2\slide2.ppttc", 'w') as file:
+    with open("Insights_Deck_Automation\\PPTC_files\\Slide2\\slide2.ppttc", 'w') as file:
         file.write(chart1_json)
     
 
