@@ -55,7 +55,7 @@ def Slide7(df,year,quarters):
     # print("\nTop 10 Winning Brands for On Premise:")
     # print(on_premise_table)
 
-    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide7\Slide7.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide7\Slide7.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         off_premise_table.to_excel(writer, sheet_name='Chart 1', index=False)
         on_premise_table.to_excel(writer, sheet_name='Chart 2', index=False)
