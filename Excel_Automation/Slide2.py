@@ -201,7 +201,7 @@ def Slide2(df,year,quarters,categories):
 
     # Export the results to Excel
     # output_path = r"Excel_Templates\\Slide2\\Slide2.xlsx"
-    output_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide2\Slide2.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide2\Slide2.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         output_df_except_sp.to_excel(writer, sheet_name='Chart 1', index=False)
         output_df_sp_only.to_excel(writer, sheet_name='SP+', index=False)
