@@ -5,7 +5,7 @@ import csv
 from collections import defaultdict
 from pptx import Presentation
 import sys
-sys.path.append("C:/Users/danish.shaik.lv/Documents/PRUSA FY24 H2/Insights Deck Automation/Insights_Deck_Automation")
+# sys.path.append("C:/Users/danish.shaik.lv/Documents/PRUSA FY24 H2/Insights Deck Automation/Insights_Deck_Automation")
 
 from pptx.util import Pt  # For setting font size in points
 
@@ -16,7 +16,7 @@ desired_font_size = Pt(14)
 
 def retrieve_relevant_data(): 
 
-    input_path = r"C:\Users\danish.shaik.lv\Documents\PRUSA FY24 H2\Insights Deck Automation\Insights_Deck_Automation\Excel_Templates\Slide2\Slide2.xlsx"
+    input_path = r"Insights_Deck_Automation\Excel_Templates\Slide2\Slide2.xlsx"
 
     # Load all sheets into a dictionary of DataFrames
     dataframes = pd.read_excel(input_path, sheet_name=None, engine='openpyxl')
