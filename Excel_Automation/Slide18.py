@@ -96,6 +96,10 @@ def calculate_growth_index(df: pd.DataFrame, year1: int, year2: int, supplier_na
     # Calculate the Growth Index vs Total US
     df_pivoted['Growth Index vs Total US'] = (df_pivoted['% Growth'] / total_us_growth_rate) * 100
 
+    # Round all numerical values to 1 decimal place
+    df_pivoted = df_pivoted.round(1)
+
+
     # Round the output values to millions
     # df_pivoted['$M Sales Chg'] = df_pivoted['$M Sales Chg'] / 1e6
 
@@ -106,12 +110,17 @@ def calculate_growth_index(df: pd.DataFrame, year1: int, year2: int, supplier_na
 
 
 # Load the dataset and process it
-def Slide18(df,year1,year2):
+def Slide18(df,year2,categories):
+    year1= year2-1
+    # categories = [
+    #     'WHISKEY IRISH', 'VODKA', 'RUM', 'CORDIALS', 'SINGLE MALT SCOTCH', 'GIN', 'TEQUILA', 
+    #     'NA WHISKEY', 'BLENDED SCOTCH', 'COGNAC', 'RTD', 'SPIRITS A/O'
+    # ]
     total_dollor_chg = calculate_dollar_change(df,year1,year2,categories, supplier_name="PERNOD RICARD")
     total_growth_index = calculate_growth_index(df,year1,year2, supplier_name="PERNOD RICARD")
     
     # Save the output to an Excel file with two sheets
-    output_path =  r"Excel_Templates\\Slide18\\Slide18.xlsx"
+    output_path =  r"Insights_Deck_Automation\Excel_Templates\\Slide18\\Slide18.xlsx"
     with pd.ExcelWriter(output_path) as writer:
         total_dollor_chg.to_excel(writer, sheet_name='Chart 1')
         total_growth_index.to_excel(writer, sheet_name='Table 1')
@@ -123,8 +132,6 @@ def Slide18(df,year1,year2):
 # df = pd.read_csv(file_path)
 year1=2023
 year2=2024
-categories = [
-        'WHISKEY IRISH', 'VODKA', 'RUM', 'CORDIALS', 'SINGLE MALT SCOTCH', 'GIN', 'TEQUILA', 
-        'NA WHISKEY', 'BLENDED SCOTCH', 'COGNAC', 'RTD', 'SPIRITS A/O'
-    ]
-Slide18(df,year1,year2,categories)
+df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
+
+Slide18(df,year2)

@@ -55,7 +55,7 @@ def calculate_filtered_volume_value_growth(df, year_current, year_previous, supp
     pivoted_output = final_output.set_index('Supplier').T
     
     # Add headers to distinguish between growth types
-    pivoted_output.index.name = "Growth Type"
+    pivoted_output.index.name = "Category"
     # pivoted_output.reset_index(inplace=True)
     
     
@@ -91,16 +91,20 @@ def calculate_supplier_value_growth_premise_type(df, year_current, year_previous
     # Filter for the specified suppliers
     filtered_combined = combined.loc[supplier_list, ['$ Off', '$ On', '$ Share', 'Pt Chg']]
     
+    
     # Add a "Total US" row for overall values
     total_us = pd.DataFrame(filtered_combined.mean()).T
     total_us.index = ['Total US']
     
     # Append the "Total US" row to the filtered data
     final_output = pd.concat([total_us, filtered_combined])
+    final_output[['$ Off', '$ On', '$ Share', 'Pt Chg']] = final_output[['$ Off', '$ On', '$ Share', 'Pt Chg']].round(2)
+
     
     # Reset index for pivoting
     final_output.reset_index(inplace=True)
     final_output.rename(columns={'index': 'Supplier'}, inplace=True)
+
     
     # Pivot the table to make rows as columns and vice versa
     # pivoted_output = final_output.set_index('Supplier').T

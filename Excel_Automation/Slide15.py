@@ -1,14 +1,14 @@
 import pandas as pd
 
-def calculate_dollar_change(df, year1, year2):
+def calculate_dollar_change(df, year1, year2,categories):
 
 
     # Define the categories to display
     
-    categories = [
-        'WHISKEY IRISH', 'VODKA', 'RUM', 'CORDIALS', 'SINGLE MALT SCOTCH', 'GIN', 'TEQUILA', 
-        'NA WHISKEY', 'BLENDED SCOTCH', 'COGNAC', 'RTD', 'SPIRITS A/O'
-    ]
+    # categories = [
+    #     'WHISKEY IRISH', 'VODKA', 'RUM', 'CORDIALS', 'SINGLE MALT SCOTCH', 'GIN', 'TEQUILA', 
+    #     'NA WHISKEY', 'BLENDED SCOTCH', 'COGNAC', 'RTD', 'SPIRITS A/O'
+    # ]
     states = (df.groupby('GEOGRAPHY')['total value'].sum().nlargest(10).index.tolist())
     # states = ['TX', 'FL', 'NY', 'PA', 'CA', 'CO', 'NJ', 'GA', 'IL', 'MI']
 
@@ -89,47 +89,52 @@ def calculate_growth_index(df: pd.DataFrame, year1: int, year2: int) -> pd.DataF
     # Calculate the total US sales for each year
     total_us_sales_year1 = df_pivoted[year1].sum()
     total_us_sales_year2 = df_pivoted[year2].sum()
-    print(total_us_sales_year1)
-    print(total_us_sales_year2)
+    # print(total_us_sales_year1)
+    # print(total_us_sales_year2)
 
     # Calculate the total US growth rate
     total_us_growth_rate = ((total_us_sales_year2  / total_us_sales_year1) -1)* 100
-    print(total_us_growth_rate)
+    # print(total_us_growth_rate)
 
     # Calculate the Growth Index vs Total US
-    df_pivoted['Growth Index vs Total US'] = (df_pivoted['% Growth'] / total_us_growth_rate) 
+    df_pivoted['Growth Index vs Total US'] = (df_pivoted['% Growth'] / total_us_growth_rate) * 100 
 
     # Round the output values to millions
     # df_pivoted['$M Sales Chg'] = df_pivoted['$M Sales Chg'] / 1e6
+
+    # Round all numerical values to 1 decimal place
+    df_pivoted = df_pivoted.round(1)
 
     # Select the required columns
     df_result = df_pivoted[['$M Sales Chg', '% Growth', 'Growth Index vs Total US']]
 
     return df_result
+
 # Load the dataset and process it
-file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY18-FY24 H2 Sellout.csv"
-# file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY2018-2024sellout new check.csv"
-df = pd.read_csv(file_path)
-year1=2023
-year2=2024
-total_dollor_chg = calculate_dollar_change(df,2023,2024)
-total_growth_index = calculate_growth_index(df,2023,2024)
+# file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY18-FY24 H2 Sellout.csv"
+# # file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY2018-2024sellout new check.csv"
+# df = pd.read_csv(file_path)
+# year1=2023
+# year2=2024
+# total_dollor_chg = calculate_dollar_change(df,2023,2024)
+# total_growth_index = calculate_growth_index(df,2023,2024)
 
-# Save the output to an Excel file with two sheets
-output_path = "C:\\Users\\divyashish.s.lv\\Downloads\\Slide 15.xlsx"
-with pd.ExcelWriter(output_path) as writer:
-    total_dollor_chg.to_excel(writer, sheet_name='Chart 1')
-    total_growth_index.to_excel(writer, sheet_name='Table 1')
+# # Save the output to an Excel file with two sheets
+# output_path = "C:\\Users\\divyashish.s.lv\\Downloads\\Slide 15.xlsx"
+# with pd.ExcelWriter(output_path) as writer:
+#     total_dollor_chg.to_excel(writer, sheet_name='Chart 1')
+#     total_growth_index.to_excel(writer, sheet_name='Table 1')
 
-# Display final result
-print("Excel file with On-Prem Share and On-Prem Share Return Index has been saved.")
+# # Display final result
+# print("Excel file with On-Prem Share and On-Prem Share Return Index has been saved.")
 
-def Slide15(df,year1,year2):
-    total_dollor_chg = calculate_dollar_change(df,year1,year2)
+def Slide15(df,year2,categories):
+    year1=year2-1
+    total_dollor_chg = calculate_dollar_change(df,year1,year2,categories)
     total_growth_index = calculate_growth_index(df,year1,year2)
     
     # Save the output to an Excel file with two sheets
-    output_path = r"Excel_Templates\\Slide15\\Slide15.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide15\Slide15.xlsx"
     with pd.ExcelWriter(output_path) as writer:
         total_dollor_chg.to_excel(writer, sheet_name='Chart 1')
         total_growth_index.to_excel(writer, sheet_name='Table 1')
@@ -143,4 +148,5 @@ def Slide15(df,year1,year2):
 # df = pd.read_csv(file_path)
 year1=2023
 year2=2024
-Slide15(df,year1,year2)
+df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\FY18-FY24 H2 Sellout.csv")
+Slide15(df,year2)

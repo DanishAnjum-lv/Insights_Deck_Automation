@@ -89,18 +89,30 @@ def calculate_supplier_metrics(df,selected_suppliers):
     }
     final_df = pd.concat([final_df, pd.DataFrame([total_row])], ignore_index=True)
 
+    # final_df = final_df.set_index('Supplier')
+    # final_df = final_df.reindex(selected_suppliers + ['Total Supplier'], fill_value="N/A").reset_index()
+
+    numeric_cols = final_df.select_dtypes(include=['float64', 'int64']).columns
+    final_df[numeric_cols] = final_df[numeric_cols].round(1)
+
+    final_df = final_df.T
+
     return final_df
 
 # Load dataset
 def Slide14(df,suppliers):
+
+    # suppliers = ['DIAGEO', 'PERNOD RICARD', 'BACARDI', 'FIFTH GENERATION', 'SAZERAC', 'BEAM SUNTORY', 'BROWN-FORMAN',
+    #      'PROXIMO', 'CAMPARI', 'HEAVEN HILL', 'MOET & HENNESSY', 'E&J GALLO', 'WILLIAM GRANT', 'REMY COINTREAU', 'CONSTELLATION']
+
     # Process data
     final_df = calculate_supplier_metrics(df,suppliers)
     
     # Save the output to the same folder
-    output_path = r"Excel_Templates\\Slide14\\Slide14.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide14\Slide14.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         # Write the Gap to Market sheet
-        final_df.to_excel(writer, sheet_name='Table1')
+        final_df.to_excel(writer, sheet_name='Table 1')
     
     print(f"Output saved to {output_path}")
     
@@ -108,7 +120,7 @@ def Slide14(df,suppliers):
 # df = pd.read_csv(file_path)
 
 # Filter specific suppliers
-suppliers = ['DIAGEO', 'PERNOD RICARD', 'BACARDI', 'FIFTH GENERATION', 'SAZERAC', 'BEAM SUNTORY', 'BROWN-FORMAN',
-         'PROXIMO', 'CAMPARI', 'HEAVEN HILL', 'MOET & HENNESSY', 'E&J GALLO', 'WILLIAM GRANT', 'REMY COINTREAU', 'CONSTELLATION']
 
-Slide14(df,suppliers)
+# df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
+
+# Slide14(df)

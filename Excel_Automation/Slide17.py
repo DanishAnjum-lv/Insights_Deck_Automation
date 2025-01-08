@@ -2,20 +2,7 @@ import pandas as pd
 import numpy as np
 
 def calculate_state_growth(df, year_fy23, year_fy24, supplier_name="PERNOD RICARD"):
-    """
-    Calculate growth percentages between FY23 and FY24, grouped by states, 
-    for the market and PRUSA (Pernod Ricard) supplier.
 
-    Parameters:
-    - df: DataFrame containing the data.
-    - year_fy23: Fiscal year 2023.
-    - year_fy24: Fiscal year 2024.
-    - supplier_name: Name of the supplier to filter data (default: 'PERNOD RICARD').
-
-    Returns:
-    - DataFrame in the specified format with rows for market and PRUSA growth percentages by state.
-
-    """
     # Define the list of states to include
     # required_states = ['CA', 'TX', 'FL', 'NY', 'IL', 'NJ', 'MI', 'GA', 'PA', 'CO', 'OH', 'MA']
         # Step 2: Get the top 10 states by total value
@@ -83,7 +70,7 @@ def calculate_state_growth(df, year_fy23, year_fy24, supplier_name="PERNOD RICAR
 
     # Combine rows
     result = pd.concat([market_row, prusa_row], axis=0)
-    result = result.rename_axis(None, axis=1).reset_index(drop=True)
+    # result = result.rename_axis(None, axis=1).reset_index(drop=True)
     
     # Add total US growth for market and PRUSA
     total_us_growth_market = (
@@ -181,19 +168,7 @@ def calculate_top_brands_contribution_with_decline(df, year, quarters, supplier_
     return output
 
 def calculate_supplier_share_ratio_table(df, supplier_col, state_col, value_col, supplier_name="PERNOD RICARD"):
-    """
-    Calculate the supplier share ratio for each state and format it in a structured table.
 
-    Parameters:
-    df (pd.DataFrame): Input DataFrame with relevant data.
-    supplier_col (str): Column name for suppliers.
-    state_col (str): Column name for states.
-    value_col (str): Column name for sales values.
-    supplier_name (str): Name of the supplier to calculate the ratio for.
-
-    Returns:
-    pd.DataFrame: A DataFrame formatted with states as columns and the share ratio as rows.
-    """
 
         # Identify the top 12 states by total value
     top_states = (
@@ -248,19 +223,7 @@ def calculate_supplier_share_ratio_table(df, supplier_col, state_col, value_col,
     return result_df
 
 def calculate_gap_to_market_percentage(df, supplier_col, state_col, value_col, supplier_name="PERNOD RICARD"):
-    """
-    Calculate the gap to market in percentage for a specific supplier in the top 12 states.
 
-    Parameters:
-    df (pd.DataFrame): Input DataFrame with relevant data.
-    supplier_col (str): Column name for suppliers.
-    state_col (str): Column name for states (e.g., 'GEOGRAPHY').
-    value_col (str): Column name for sales values (e.g., 'total value').
-    supplier_name (str): Name of the supplier to calculate the gap for.
-
-    Returns:
-    pd.DataFrame: A DataFrame formatted with top states as columns and the gap to market as rows in percentage.
-    """
     # Identify the top 12 states by total value
     top_states = (
         df.groupby(state_col)[value_col]
@@ -319,9 +282,11 @@ def combine_metrics(shares_and_growth, supplier_share_ratio, gap_to_market_perce
 
     # Add "Supplier Share Ratio" row
     supplier_share_ratio_row = ['PRUSA Index']
+
     for state in top_states:
         if state in supplier_share_ratio.columns:
-            ratio = supplier_share_ratio[state].values[0]
+            # ratio = supplier_share_ratio[state].values[0]
+            ratio = round(supplier_share_ratio[state].values[0], 1)
             supplier_share_ratio_row.append(ratio)
         else:
             supplier_share_ratio_row.append("N/A")
@@ -353,22 +318,34 @@ def combine_metrics(shares_and_growth, supplier_share_ratio, gap_to_market_perce
     gap_to_market_row = ['Gap to Market (%)']
     for state in top_states:
         if state in gap_to_market_percentage_table.columns:
-            gap = gap_to_market_percentage_table[state].values[0]
+            gap = round(gap_to_market_percentage_table[state].values[0], 2)
             gap_to_market_row.append(gap)
         else:
             gap_to_market_row.append("N/A")
+    # Append the gap_to_market_row as the last row
     combined_df.loc[len(combined_df)] = gap_to_market_row
+
+    # Transpose the DataFrame
+    combined_df = combined_df.T
+
+    # Set the first row as column names
+    combined_df.columns = combined_df.iloc[0]
+
+    # Drop the first row (which is now redundant)
+    combined_df = combined_df[1:].reset_index(drop=True)
     
     return combined_df
 
 
-def Slide17(df,precovid_year,current_year,quarters,categories):
+def Slide17(df,curre_year,quarters):
+    # quarters = [1,2,3,4]
+    prev_year=curre_year-1
     
     # Calculate the Off-Premise Gap to Market for CY23 and CY22
-    gap_to_market = calculate_state_growth(df, 2023, 2024,supplier_name="PERNOD RICARD")
+    gap_to_market = calculate_state_growth(df, prev_year, curre_year,supplier_name="PERNOD RICARD")
     
     # Calculate the Share and Growth metrics for CY23, CY22, and Pernod Ricard (PRUSA)
-    shares_and_growth = calculate_top_brands_contribution_with_decline(df, year, quarters,supplier_name="PERNOD RICARD")
+    shares_and_growth = calculate_top_brands_contribution_with_decline(df, curre_year, quarters,supplier_name="PERNOD RICARD")
     
     supplier_share_ratio = calculate_supplier_share_ratio_table(
         df,
@@ -397,10 +374,10 @@ def Slide17(df,precovid_year,current_year,quarters,categories):
     )
     
     # Save the combined DataFrame to Excel
-    output_path = r"Excel_Templates\\Slide17\\Slide17.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\\Slide17\\Slide17.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
-        gap_to_market.to_excel(writer, sheet_name='Value growth')
-        combined_df.to_excel(writer, sheet_name='brands', index=False)
+        gap_to_market.to_excel(writer, sheet_name='Chart 1')
+        combined_df.to_excel(writer, sheet_name='Table 1', index=False)
     
     print(f"Excel file has been saved at: {output_path}")
 
@@ -410,5 +387,5 @@ def Slide17(df,precovid_year,current_year,quarters,categories):
 # df = pd.read_csv(file_path)
 curre_year=2024
 prec_year = 2023
-quarters=[1,2,3,4]
-Slide17(df,curre_year,prev_year,quarters)
+df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
+Slide17(df,curre_year)

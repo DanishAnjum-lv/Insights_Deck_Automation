@@ -1,19 +1,7 @@
 import pandas as pd
 import numpy as np
 
-def calculate_category_value_growth(df,categories, year1, year2):
-    """
-    Calculate the category value growth of FY24 compared to FY23.
-
-    Args:
-    - df (pd.DataFrame): The input DataFrame containing liquor sales data.
-    - year1 (int): The first year for which the growth needs to be calculated.
-    - year2 (int): The second year for which the growth needs to be calculated.
-
-    Returns:
-    - pd.DataFrame: A DataFrame containing the category value growth.
-    """
-
+def calculate_category_value_growth(df,year1, year2,categories):
   
     # Filter data for the relevant years and categories
     try:
@@ -60,7 +48,7 @@ def calculate_category_value_growth(df,categories, year1, year2):
 
     return df_output
 
-def calculate_price_mix (df, year,quarters,categories supplier_name="PERNOD RICARD"):
+def calculate_price_mix(df, year,quarters,categories,supplier_name="PERNOD RICARD"):
     # Initialize the result dictionary for Total Market and Supplier
     price_mix_result = {"Total Market": {}, supplier_name: {}}
 
@@ -87,7 +75,7 @@ def calculate_price_mix (df, year,quarters,categories supplier_name="PERNOD RICA
         volume_2024 = df_category[df_category['FISCAL YEAR'] == year]['TOTAL VOLUME'].sum()
         volume_2023 = df_category[df_category['FISCAL YEAR'] == (year - 1)]['TOTAL VOLUME'].sum()
         volume_growth_rate = (volume_2024 - volume_2023) / volume_2023 if volume_2023 > 0 else None
-        print(volume_growth_rate)
+        
 
         # Calculate Total Market price mix
         if value_growth_rate is not None and volume_growth_rate is not None and volume_growth_rate != 0:
@@ -126,22 +114,31 @@ def calculate_price_mix (df, year,quarters,categories supplier_name="PERNOD RICA
         price_mix_result[supplier_name][category] = price_mix
 
     # Create the output DataFrame
-    output = pd.DataFrame(columns=[""] + list(categories))
+    output = pd.DataFrame(columns=["Category"] + list(categories))
 
     # Add row for Total Market
     total_market_row = ["Total Market"]
     for category in categories:
-        total_market_row.append(price_mix_result["Total Market"].get(category, "N/A"))
+        value = price_mix_result["Total Market"].get(category, "N/A")
+        total_market_row.append(round(value, 2) if isinstance(value, (int, float)) else value)
     output.loc[len(output)] = total_market_row
 
     # Add row for Supplier
     supplier_row = [supplier_name]
     for category in categories:
-        supplier_row.append(price_mix_result[supplier_name].get(category, "N/A"))
+        value = price_mix_result[supplier_name].get(category, "N/A")
+        supplier_row.append(round(value, 2) if isinstance(value, (int, float)) else value)
     output.loc[len(output)] = supplier_row
 
+    # Pivot the table to make rows as columns and vice versa
+    pivoted_output = output.set_index('Category').T
+    
+    # Add headers to distinguish growth metrics
+    pivoted_output.index.name = "Metric Type"
+    pivoted_output.reset_index(inplace=True)
+
     # Return the resulting DataFrame
-    return output
+    return pivoted_output
 
 def top_growth_contributors(df, current_year, prev_year):
     """
@@ -200,13 +197,17 @@ def top_growth_contributors(df, current_year, prev_year):
 
 
 # Load the dataset and process it
-def Slide4(df, year1,year2,categories):
+def Slide4(df, year2,categories,quarter):
+    # categories = ['TOTAL SPIRITS', 'NA WHISKEY', 'VODKA', 'TEQUILA', 'CORDIALS', 'COGNAC', 'RUM', 'GIN', 'WHISKEY IRISH', 'BLENDED SCOTCH', 'SINGLE MALT SCOTCH', 'RTD', 'RTS', 'MEZCAL']
+    
+    # quarter = [1,2,3,4]
+    year1= year2-1
     total_dollor_chg = calculate_category_value_growth(df, year1, year2,categories)
-    total_growth_index = calculate_price_mix(df, year2, [1,2,3,4],categories)
+    total_growth_index = calculate_price_mix(df, year2, quarter,categories)
     growth_contributers= top_growth_contributors(df, year2, year1)
     
     # Save the output to an Excel file with two sheets
-    output_path =r"Excel_Templates\\Slide4\\Slide4.xlsx"
+    output_path =r"Insights_Deck_Automation\Excel_Templates\Slide4\Slide4.xlsx"
     with pd.ExcelWriter(output_path) as writer:
         total_dollor_chg.to_excel(writer, sheet_name='Chart 1')
         total_growth_index.to_excel(writer, sheet_name='Table 1')
@@ -218,8 +219,12 @@ def Slide4(df, year1,year2,categories):
 
 # file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY18-FY24 H2 Sellout.csv"
 # df = pd.read_csv(file_path)
+df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
 year1=2023
 year2=2024
   # Define the categories to filter
-categories = ['TOTAL SPIRITS', 'NA WHISKEY', 'VODKA', 'TEQUILA', 'CORDIALS', 'COGNAC', 'RUM', 'GIN', 'WHISKEY IRISH', 'BLENDED SCOTCH', 'SINGLE MALT SCOTCH', 'RTD', 'RTS', 'MEZCAL']
-Slide4(df,year1,year2,categories)
+
+Slide4(df,year2)
+
+# df = pd.read_csv(file_path)
+

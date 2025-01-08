@@ -29,16 +29,16 @@ def calculate_on_prem_share(df, year,categories):
     category_on_prem_values = category_on_prem_values.set_index('New Category').T
     return category_on_prem_values
 
-def calculate_on_prem_share_return_index(df):
+def calculate_on_prem_share_return_index(df,categories):
     # Get On-Prem Share for H1 FY24 and H1 FY19
-    on_prem_share_fy24 = calculate_on_prem_share(df, 2024)
-    on_prem_share_fy19 = calculate_on_prem_share(df, 2019)
+    on_prem_share_fy24 = calculate_on_prem_share(df, 2024,categories)
+    on_prem_share_fy19 = calculate_on_prem_share(df, 2019,categories)
 
     # Calculate the On-Prem Share Return Index
     on_prem_share_return_index = (on_prem_share_fy24 / on_prem_share_fy19) *100
 
     # Add 'Total Spirits Benchmark' row as None values
-    on_prem_share_return_index.loc['Total Spirits Benchmark'] = [None] * len(on_prem_share_return_index.columns)
+    # on_prem_share_return_index.loc['Total Spirits Benchmark'] = [None] * len(on_prem_share_return_index.columns)
 
     # Add 'H1 FY24 On-Prem $ Share' and 'H1 FY19 On-Prem $ Share' rows to show shares
     on_prem_share_return_index.loc['H1 FY24 On-Prem $ Share'] = on_prem_share_fy24.loc['On-Prem Share'].values
@@ -59,22 +59,21 @@ def calculate_on_prem_share_return_index(df):
     
     on_prem_share_fy24 = on_prem_share_fy24.drop('On Prem Value AP2')
 
-    # Return the DataFrames for both On-Prem Share and On-Prem Share Return Index
-    return on_prem_share_fy24, on_prem_share_return_index
+    # on_prem_share_fy24['New Category'] = on_prem_share_fy24.index
+
+    on_prem_share_fy24.columns = categories
+    on_prem_share_return_index.columns = categories
+
+     # Now pivot, as we are directly working with the index
+    on_prem_share_fy24_pivoted = on_prem_share_fy24.T
+    on_prem_share_fy24_pivoted = on_prem_share_fy24_pivoted.round(1)
 
 
-def top_growth_contributors(df, current_year, prev_year):
-    """
-    Identify top growth contributor brands by category based on growth in On Prem Value AP2.
-    
-    Parameters:
-    df (DataFrame): Input DataFrame with columns 'FISCAL YEAR', 'CATEGORY', 'BRAND', and 'On Prem Value AP2'.
-    current_year (int): The current fiscal year.
-    prev_year (int): The previous fiscal year.
-    
-    Returns:
-    DataFrame: A DataFrame showing top growth contributor brands by category.
-    """
+    return on_prem_share_fy24_pivoted, on_prem_share_return_index
+
+
+def top_growth_contributors(df, current_year, prev_year,categories):
+
     # Filter data for the current year and previous year
     df_current = df[df['FISCAL YEAR'] == current_year]
     df_previous = df[df['FISCAL YEAR'] == prev_year]
@@ -115,28 +114,38 @@ def top_growth_contributors(df, current_year, prev_year):
     # Keep only the top contributor (per category)
     top_growth_contributors = growth_df.groupby('New Category').head(3).reset_index(drop=True)
 
+
+
     # Return the DataFrame
     return top_growth_contributors
 
-def Slide10(df,suppliers,current_year,prev_year):
 
-    on_prem_share_fy24, on_prem_share_return_index = calculate_on_prem_share_return_index(df)
-    growth_contributers= top_growth_contributors(df, current_year, prev_year)
+def Slide10(df,current_year,categories):
+    prev_year = current_year-1
+
+    # categories = ['RTD', 'TEQUILA','GIN','WHISKEY IRISH', 'CORDIALS', 'VODKA','SINGLE MALT SCOTCH', 'RUM',  
+    #            'NA WHISKEY','COGNAC' ,'BLENDED SCOTCH' ]
+
+    on_prem_share_fy24, on_prem_share_return_index = calculate_on_prem_share_return_index(df,categories)
+    growth_contributers= top_growth_contributors(df, current_year, prev_year,categories)
     
     
     # Save the output to an Excel file with two sheets
-    output_path = r"Excel_Templates\\Slide10\\Slide10.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\\Slide10\\Slide10.xlsx"
     with pd.ExcelWriter(output_path) as writer:
-        on_prem_share_fy24.to_excel(writer, sheet_name='On-Prem $ Share')
-        on_prem_share_return_index.to_excel(writer, sheet_name='On-Prem Share Return Index')
-        growth_contributers.to_excel(writer, sheet_name='growth brands')
+
+        on_prem_share_return_index.to_excel(writer, sheet_name='Chart 1')
+
+        on_prem_share_fy24.to_excel(writer, sheet_name='Table 1')
+        
+        growth_contributers.to_excel(writer, sheet_name='Growth brands')
     
     # Display final result
     print("Excel file with On-Prem Share and On-Prem Share Return Index has been saved.")
 
 # Categories to display
-categories = ['Total Spirits','WHISKEY IRISH', 'VODKA', 'CORDIALS', 'RUM', 'SINGLE MALT SCOTCH', 
-              'GIN', 'NA WHISKEY', 'TEQUILA', 'BLENDED SCOTCH', 'COGNAC', 'RTD']
-current_year= 2024
-prev_year=2023
-Slide10(df,suppliers,current_year,prev_year)
+
+# df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
+# current_year= 2024
+# prev_year=2023
+# Slide10(df,current_year)

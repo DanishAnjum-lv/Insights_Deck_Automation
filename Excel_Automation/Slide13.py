@@ -11,11 +11,11 @@ def calculate_Off_prem_gap_to_market(df, year_current_1, year_previous_1, year_c
     df_previous_2 = df[df['Calendar Year'] == year_previous_2]
 
     # Replace 'WHISKEY AMERICAN' and 'WHISKEY CANADIAN' into 'NA Whiskey'
-    df_current_1['New Category'] = df_current_1['New Category'].replace({'WHISKEY AMERICAN': 'NA Whiskey', 'WHISKEY CANADIAN': 'NA Whiskey'})
-    df_previous_1['New Category'] = df_previous_1['New Category'].replace({'WHISKEY AMERICAN': 'NA Whiskey', 'WHISKEY CANADIAN': 'NA Whiskey'})
+    df_current_1['New Category'] = df_current_1['New Category'].replace({'WHISKEY AMERICAN': 'NA WHISKEY', 'WHISKEY CANADIAN': 'NA WHISKEY'})
+    df_previous_1['New Category'] = df_previous_1['New Category'].replace({'WHISKEY AMERICAN': 'NA WHISKEY', 'WHISKEY CANADIAN': 'NA WHISKEY'})
     
-    df_current_2['New Category'] = df_current_2['New Category'].replace({'WHISKEY AMERICAN': 'NA Whiskey', 'WHISKEY CANADIAN': 'NA Whiskey'})
-    df_previous_2['New Category'] = df_previous_2['New Category'].replace({'WHISKEY AMERICAN': 'NA Whiskey', 'WHISKEY CANADIAN': 'NA Whiskey'})
+    df_current_2['New Category'] = df_current_2['New Category'].replace({'WHISKEY AMERICAN': 'NA WHISKEY', 'WHISKEY CANADIAN': 'NA WHISKEY'})
+    df_previous_2['New Category'] = df_previous_2['New Category'].replace({'WHISKEY AMERICAN': 'NA WHISKEY', 'WHISKEY CANADIAN': 'NA WHISKEY'})
 
     df_current_1['New Category'] = df_current_1['New Category'].replace({ 'REPOSADO': 'TEQUILA', 'BLANCO': 'TEQUILA', 'ANEJO + OTHERS': 'TEQUILA'})
     df_previous_2['New Category'] = df_previous_2['New Category'].replace({ 'REPOSADO': 'TEQUILA', 'BLANCO': 'TEQUILA', 'ANEJO + OTHERS': 'TEQUILA'})
@@ -73,6 +73,16 @@ def calculate_Off_prem_gap_to_market(df, year_current_1, year_previous_1, year_c
     merged_values_1['Gap to Market CY23'] = (merged_values_1['Category % Growth CY23'] - total_market_growth_1) * 100
     merged_values_2['Gap to Market CY22'] = (merged_values_2['Category % Growth CY22'] - total_market_growth_2) * 100
 
+       # Filter and order categories for merged_values_1
+    merged_values_1 = merged_values_1[merged_values_1['New Category'].isin(categories)]
+    merged_values_1['New Category'] = pd.Categorical(merged_values_1['New Category'], categories=categories, ordered=True)
+    merged_values_1.sort_values('New Category', inplace=True)
+
+    # Filter and order categories for merged_values_2
+    merged_values_2 = merged_values_2[merged_values_2['New Category'].isin(categories)]
+    merged_values_2['New Category'] = pd.Categorical(merged_values_2['New Category'], categories=categories, ordered=True)
+    merged_values_2.sort_values('New Category', inplace=True)
+
     # Reshape the output to have categories as columns
     result = merged_values_1.set_index('New Category').T
 
@@ -90,7 +100,7 @@ def calculate_Off_prem_gap_to_market(df, year_current_1, year_previous_1, year_c
 
     # Reorder the columns to match the specified categories
     result = result[['WHISKEY IRISH', 'VODKA', 'CORDIALS', 'RUM', 'SINGLE MALT SCOTCH', 
-                     'GIN', 'NA Whiskey', 'BLENDED SCOTCH', 'COGNAC', 'RTD', 'MEZCAL']]
+                     'GIN', 'NA WHISKEY', 'BLENDED SCOTCH', 'COGNAC', 'RTD', 'MEZCAL']]
 
     result = result.drop('Off Prem Value AP2_CY23')
     result = result.drop('Off Prem Value AP2_CY22')
@@ -104,13 +114,15 @@ def calculate_Off_prem_gap_to_market(df, year_current_1, year_previous_1, year_c
 
 
 def calculate_shares_and_growth(df, year_current, year_previous, supplier_name="PERNOD RICARD"):
+    categories = ['Total Spirits','WHISKEY IRISH', 'VODKA', 'CORDIALS', 'RUM', 'SINGLE MALT SCOTCH', 
+              'GIN', 'NA WHISKEY', 'TEQUILA', 'BLENDED SCOTCH', 'COGNAC', 'RTD','MEZCAL']
     # Filter data for the relevant years and supplier
     df_current = df[df['Calendar Year'] == year_current]
     df_previous = df[df['Calendar Year'] == year_previous]
 
     # Replace 'WHISKEY AMERICAN' and 'WHISKEY CANADIAN' into 'NA Whiskey'
-    df_current['New Category'] = df_current['New Category'].replace({'WHISKEY AMERICAN': 'NA Whiskey', 'WHISKEY CANADIAN': 'NA Whiskey'})
-    df_previous['New Category'] = df_previous['New Category'].replace({'WHISKEY AMERICAN': 'NA Whiskey', 'WHISKEY CANADIAN': 'NA Whiskey'})
+    df_current['New Category'] = df_current['New Category'].replace({'WHISKEY AMERICAN': 'NA WHISKEY', 'WHISKEY CANADIAN': 'NA WHISKEY'})
+    df_previous['New Category'] = df_previous['New Category'].replace({'WHISKEY AMERICAN': 'NA WHISKEY', 'WHISKEY CANADIAN': 'NA WHISKEY'})
     df_current['New Category'] = df_current['New Category'].replace({ 'REPOSADO': 'TEQUILA', 'BLANCO': 'TEQUILA', 'ANEJO + OTHERS': 'TEQUILA'})
     df_previous['New Category'] = df_previous['New Category'].replace({ 'REPOSADO': 'TEQUILA', 'BLANCO': 'TEQUILA', 'ANEJO + OTHERS': 'TEQUILA'})
     
@@ -135,11 +147,11 @@ def calculate_shares_and_growth(df, year_current, year_previous, supplier_name="
     merged_values['CY23 PRUSA Growth'] = (merged_values_supplier['Off Prem Value AP2_PRUSA_CY23'] / merged_values_supplier['Off Prem Value AP2_PRUSA_CY22']) - 1
 
     # Calculate share for PRUSA in percentage
-    merged_values['Share for PRUSA (Off-Premise)'] = (merged_values_supplier['Off Prem Value AP2_PRUSA_CY23'] / merged_values['Off Prem Value AP2_CY23']) * 100
+    merged_values['Share of Total (Off-Premise)'] = (merged_values_supplier['Off Prem Value AP2_PRUSA_CY23'] / merged_values['Off Prem Value AP2_CY23']) * 100
 
     # Calculate Share of Total (Off-Premise) for PRUSA in percentage
     total_market_value = merged_values['Off Prem Value AP2_CY23'].sum()  # Total CY23 market value
-    merged_values['Share of Total (Off-Premise)'] = (merged_values['Off Prem Value AP2_CY23'] / total_market_value) * 100
+    merged_values['Share for PRUSA (Off-Premise)'] = (merged_values['Off Prem Value AP2_CY23'] / total_market_value) * 1000
 
     # Format the share and growth columns as percentages
     merged_values['Share for PRUSA (Off-Premise)'] = merged_values['Share for PRUSA (Off-Premise)'].round(2)
@@ -153,57 +165,78 @@ def calculate_shares_and_growth(df, year_current, year_previous, supplier_name="
                                                            'Share for PRUSA (Off-Premise)', 'Share of Total (Off-Premise)'], 
                                               var_name='Metric', 
                                               value_name='Value')
+    
+    # Reorder the Metric column
+    desired_order = ['Share for PRUSA (Off-Premise)', 'CY23 MKT Growth', 'CY23 PRUSA Growth', 'Share of Total (Off-Premise)']
+    merged_values_pivoted['Metric'] = pd.Categorical(merged_values_pivoted['Metric'], categories=desired_order, ordered=True)
+
 
     # Pivot the 'Metric' to rows and 'New Category' to columns
-    pivoted_result = merged_values_pivoted.pivot(index='Metric', columns='New Category', values='Value')
+    pivoted_result2 = merged_values_pivoted.pivot(index='New Category', columns='Metric', values='Value')
 
     # Reset the index to make it cleaner
-    pivoted_result.reset_index(inplace=True)
+    pivoted_result2.reset_index(inplace=True)
+         # Filter and reorder the categories
+    pivoted_result2 = pivoted_result2[pivoted_result2['New Category'].isin(categories)]
+    pivoted_result2['New Category'] = pd.Categorical(pivoted_result2['New Category'], categories=categories, ordered=True)
+    pivoted_result2.sort_values('New Category', inplace=True)
 
-    return pivoted_result
 
-# Filter and calculate growth rates for JAMESON
-brand = 'JAMESON'
-jameson_categories = ['WHISKEY AMERICAN', 'WHISKEY CANADIAN', 'WHISKEY IRISH']
+    return pivoted_result2
 
-jameson_totals_prev = df[(df['FISCAL YEAR'] == year-1) & (df['New Brand'] == brand)]['Off Prem Value AP2'].sum()
-jameson_totals_curr = df[(df['FISCAL YEAR'] == year) & (df['New Brand'] == brand)]['Off Prem Value AP2'].sum()
-jameson_gr = ((jameson_totals_curr - jameson_totals_prev) / jameson_totals_prev) * 100 if jameson_totals_prev else 0
+def callouts(df,year):
+    # Filter and calculate growth rates for JAMESON
+    brand = 'JAMESON'
+    jameson_categories = ['WHISKEY AMERICAN', 'WHISKEY CANADIAN', 'WHISKEY IRISH']
 
-# Filter and calculate growth rates for NA+Irish (WHISKEY AMERICAN, WHISKEY CANADIAN, WHISKEY IRISH)
-na_irish_totals_prev = df[(df['FISCAL YEAR'] == year-1) & 
-                          (df['New Category'].isin(jameson_categories))]['Off Prem Value AP2'].sum()
-na_irish_totals_curr = df[(df['FISCAL YEAR'] == year) & 
-                          (df['New Category'].isin(jameson_categories))]['Off Prem Value AP2'].sum()
-na_irish_gr = ((na_irish_totals_curr - na_irish_totals_prev) / na_irish_totals_prev) * 100 if na_irish_totals_prev else 0
+    jameson_totals_prev = df[(df['FISCAL YEAR'] == year-1) & (df['New Brand'] == brand)]['Off Prem Value AP2'].sum()
+    jameson_totals_curr = df[(df['FISCAL YEAR'] == year) & (df['New Brand'] == brand)]['Off Prem Value AP2'].sum()
+    jameson_gr = ((jameson_totals_curr - jameson_totals_prev) / jameson_totals_prev) * 100 if jameson_totals_prev else 0
 
-# Calculate the difference
-growth_rate_difference = jameson_gr - na_irish_gr
+    # Filter and calculate growth rates for NA+Irish (WHISKEY AMERICAN, WHISKEY CANADIAN, WHISKEY IRISH)
+    na_irish_totals_prev = df[(df['FISCAL YEAR'] == year-1) & 
+                            (df['New Category'].isin(jameson_categories))]['Off Prem Value AP2'].sum()
+    na_irish_totals_curr = df[(df['FISCAL YEAR'] == year) & 
+                            (df['New Category'].isin(jameson_categories))]['Off Prem Value AP2'].sum()
+    na_irish_gr = ((na_irish_totals_curr - na_irish_totals_prev) / na_irish_totals_prev) * 100 if na_irish_totals_prev else 0
 
-# Create the result DataFrame
-jameson_output = pd.DataFrame({
-    'Category': ['JAMESON', 'NA+Irish', 'Difference'],
-    'Growth Rate (%)': [jameson_gr, na_irish_gr, growth_rate_difference]
-})
+    # Calculate the difference
+    growth_rate_difference = jameson_gr - na_irish_gr
 
-# Display the result
-print(jameson_output)
+    # Create the result DataFrame
+    jameson_output = pd.DataFrame({
+        'Category': ['JAMESON', 'NA+Irish', 'Difference'],
+        'Growth Rate (%)': [jameson_gr, na_irish_gr, growth_rate_difference]
+    })
 
-def Slide13(df,year1,year2,year3,categories):
+    # Display the result
+    return jameson_output
+
+def Slide13(df,year1,categories):
+    year2=year1-1
+    year3=year1-2
+    # categories = ['Total Spirits','WHISKEY IRISH', 'VODKA', 'CORDIALS', 'RUM', 'SINGLE MALT SCOTCH', 
+    #           'GIN', 'NA WHISKEY', 'TEQUILA', 'BLENDED SCOTCH', 'COGNAC', 'RTD']
+    
+    # categories = ['Total Spirits','WHISKEY IRISH', 'VODKA', 'CORDIALS', 'RUM', 'SINGLE MALT SCOTCH', 
+    #           'GIN', 'NA WHISKEY', 'TEQUILA', 'BLENDED SCOTCH', 'COGNAC', 'RTD','MEZCAL']
     # Calculate the Off-Premise Gap to Market for CY23 and CY22
-    gap_to_market = calculate_Off_prem_gap_to_market(df, year1, year2, year2, year3,supplier_name="PERNOD RICARD")
+    gap_to_market = calculate_Off_prem_gap_to_market(df, year1, year2, year2, year3,categories,supplier_name="PERNOD RICARD")
     
     # Calculate the Share and Growth metrics for CY23, CY22, and Pernod Ricard (PRUSA)
     shares_and_growth = calculate_shares_and_growth(df, year1, year2, supplier_name="PERNOD RICARD")
+
+    call_out = callouts(df,year1)
     
     # Save the output to a new Excel sheet
-    output_path = r"Excel_Templates\\Slide13\\Slide13.xlsx"
+    output_path = r"Insights_Deck_Automation\Excel_Templates\\Slide13\\Slide13.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         # Write the Gap to Market sheet
-        gap_to_market.to_excel(writer, sheet_name='Gap to Market')
+        gap_to_market.to_excel(writer, sheet_name='Chart 1')
         # Write the Share and Growth sheet
-        shares_and_growth.to_excel(writer, sheet_name='Share and Growth')
-        jameson_output.to_excel(writer, sheet_name='Jameson Callout', index=False)
+        shares_and_growth.to_excel(writer, sheet_name='Table 1')
+
+        call_out.to_excel(writer, sheet_name='Growth brands', index=False)
     
     print("Excel file with Gap to Market and Share data has been saved.")
 
@@ -212,12 +245,12 @@ def Slide13(df,year1,year2,year3,categories):
 # Load the dataset
 # file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY18-FY24 H2 Sellout.csv"
 # df = pd.read_csv(file_path)
-year = 2023
+# Categories to display
+
+
+df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
+year1 = 2023
 year2=2022
 year3=2021
-# Categories to display
-categories = ['SINGLE MALT SCOTCH', 'VODKA', 'RUM', 
-                  'CORDIALS', 'GIN', 'BLENDED SCOTCH', 'WHISKEY IRISH', 
-                  'COGNAC', 'NA Whiskey', 'RTD', 'MEZCAL','TEQUILA']
 
-Slide13(df,year1,year2,year3,categories)
+Slide13(df,year1)
