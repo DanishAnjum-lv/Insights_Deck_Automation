@@ -8,8 +8,8 @@ def calculate_bdi(df, year, quarters, brands, manufacturer_supplier):
     # Filter data for fiscal year, quarters, and manufacturer supplier
     filtered_df = df[
         (df['FISCAL YEAR'] == year) &
-        (df['Quarter'].isin(quarters)) &
-        (df['MANUFACTURER_SUPPLIER'] == manufacturer_supplier)
+        (df['Quarter'].isin(quarters)) 
+        # (df['MANUFACTURER_SUPPLIER'] == manufacturer_supplier)
     ]
 
     
@@ -195,7 +195,7 @@ def Slide20(df,year,quarters,brands):
 
     # print("Final BDI Table:\n", final_bdi_table)
 
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide20\Slide20.xlsx"
+    output_path = r"Excel_Templates\Slide20\Slide20.xlsx"
     final_bdi_table.to_excel(output_path,index=False)
     print("Sheets exported successfully")
 

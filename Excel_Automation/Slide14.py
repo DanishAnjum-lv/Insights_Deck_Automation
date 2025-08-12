@@ -109,7 +109,7 @@ def Slide14(df,suppliers):
     final_df = calculate_supplier_metrics(df,suppliers)
     
     # Save the output to the same folder
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide14\Slide14.xlsx"
+    output_path = r"Excel_Templates\Slide14\Slide14.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         # Write the Gap to Market sheet
         final_df.to_excel(writer, sheet_name='Table 1')

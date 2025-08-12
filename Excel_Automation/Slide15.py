@@ -134,7 +134,7 @@ def Slide15(df,year2,categories):
     total_growth_index = calculate_growth_index(df,year1,year2)
     
     # Save the output to an Excel file with two sheets
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide15\Slide15.xlsx"
+    output_path = r"Excel_Templates\Slide15\Slide15.xlsx"
     with pd.ExcelWriter(output_path) as writer:
         total_dollor_chg.to_excel(writer, sheet_name='Chart 1')
         total_growth_index.to_excel(writer, sheet_name='Table 1')
@@ -146,7 +146,7 @@ def Slide15(df,year2,categories):
 # file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY18-FY24 H2 Sellout.csv"
 # file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY2018-2024sellout new check.csv"
 # df = pd.read_csv(file_path)
-year1=2023
-year2=2024
-df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\FY18-FY24 H2 Sellout.csv")
-Slide15(df,year2)
+# year1=2023
+# year2=2024
+# df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\FY18-FY24 H2 Sellout.csv")
+# Slide15(df,year2)

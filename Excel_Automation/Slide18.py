@@ -120,7 +120,7 @@ def Slide18(df,year2,categories):
     total_growth_index = calculate_growth_index(df,year1,year2, supplier_name="PERNOD RICARD")
     
     # Save the output to an Excel file with two sheets
-    output_path =  r"Insights_Deck_Automation\Excel_Templates\\Slide18\\Slide18.xlsx"
+    output_path =  r"Excel_Templates\\Slide18\\Slide18.xlsx"
     with pd.ExcelWriter(output_path) as writer:
         total_dollor_chg.to_excel(writer, sheet_name='Chart 1')
         total_growth_index.to_excel(writer, sheet_name='Table 1')
@@ -130,8 +130,8 @@ def Slide18(df,year2,categories):
 
 # file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY18-FY24 H2 Sellout.csv"
 # df = pd.read_csv(file_path)
-year1=2023
-year2=2024
-df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
+# year1=2023
+# year2=2024
+# df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
 
-Slide18(df,year2)
+# Slide18(df,year2)

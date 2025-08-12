@@ -81,8 +81,18 @@ def Slide8(df, year, quarters):
     final_output = final_output.sort_values(by='Brand').reset_index(drop=True)
     
     # Save to Excel
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide8\Slide8.xlsx"
-    final_output.to_excel(output_path, index=False)
+    header_text = "Brand Size vs Growth – Top 40 Brands" 
+    subheader_text = "FY24 total market value ($M) and growth rate"
+
+    output_path = r"Excel_Templates\Slide8\Slide8.xlsx"
+
+    with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
+        final_output.to_excel(writer, sheet_name='Sheet1', index=False)
+        pd.DataFrame({
+            "HEADER_TEXT": [header_text],
+            "SUBHEADER_TEXT": [subheader_text]
+        }).to_excel(writer, sheet_name='Headers', index=False)
+
     print('Sheets exported successfully!')
 
     # print(final_output) 

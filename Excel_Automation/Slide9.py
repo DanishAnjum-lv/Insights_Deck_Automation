@@ -242,7 +242,7 @@ def Slide9(df,year1,categories):
     call_out = callouts(df,year1)
     
     # Save the output to a new Excel sheet
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide9\Slide9.xlsx"
+    output_path = r"Excel_Templates\Slide9\Slide9.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         # Write the Gap to Market sheet
         gap_to_market.to_excel(writer, sheet_name='Chart 1')

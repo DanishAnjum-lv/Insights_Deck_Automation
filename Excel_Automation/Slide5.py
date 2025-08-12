@@ -159,12 +159,20 @@ def Slide5(df, year, quarters,categories):
 
     jameson_output = calculate_jameson_growth(df, year, quarters)
 
+    #New sheet for header & subheader
+    header_text = "PRUSA vs Market: Category Growth & Share" 
+    subheader_text = "FY23–FY24 market share, growth, and value gap by category"
+
     # Export to Excel
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide5\Slide5.xlsx"
+    output_path = r"Excel_Templates\Slide5\Slide5.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         final_output_formatted.to_excel(writer, sheet_name='Chart 1', index=False)
         final_output.to_excel(writer, sheet_name='Table 1', index=False)
         jameson_output.to_excel(writer, sheet_name='Jameson Callout', index=False)
+        pd.DataFrame({
+            "HEADER_TEXT": [header_text],
+            "SUBHEADER_TEXT": [subheader_text]
+        }).to_excel(writer, sheet_name='Headers', index=False)
 
     # print(final_output_formatted)
     # print(final_output)
@@ -173,6 +181,7 @@ def Slide5(df, year, quarters,categories):
 
 
     print("Sheets exported successfully!")
+
 
 # Call main function with your dataframe (df), year, and quarters
 # year = 2023

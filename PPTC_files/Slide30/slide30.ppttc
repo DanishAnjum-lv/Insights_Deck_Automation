@@ -1,0 +1,385 @@
+[
+    {
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation version 2\\Insights_Deck_Automation\\PPT_Templates\\Slide30.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "Total US"
+                        },
+                        {
+                            "string": "CA"
+                        },
+                        {
+                            "string": "FL"
+                        },
+                        {
+                            "string": "TX"
+                        },
+                        {
+                            "string": "NY"
+                        },
+                        {
+                            "string": "IL"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "VALUE"
+                        },
+                        {
+                            "number": -1.67
+                        },
+                        {
+                            "number": -7.01
+                        },
+                        {
+                            "number": 14.88
+                        },
+                        {
+                            "number": 22.37
+                        },
+                        {
+                            "number": -23.44
+                        },
+                        {
+                            "number": -6.33
+                        }
+                    ],
+                    [
+                        {
+                            "string": "MID"
+                        },
+                        {
+                            "number": -5.6
+                        },
+                        {
+                            "number": -19.99
+                        },
+                        {
+                            "number": -7.14
+                        },
+                        {
+                            "number": -14.87
+                        },
+                        {
+                            "number": -2.88
+                        },
+                        {
+                            "number": -2.56
+                        }
+                    ],
+                    [
+                        {
+                            "string": "PREMIUM"
+                        },
+                        {
+                            "number": -5.92
+                        },
+                        {
+                            "number": -16.14
+                        },
+                        {
+                            "number": -14.35
+                        },
+                        {
+                            "number": -14.22
+                        },
+                        {
+                            "number": -7.25
+                        },
+                        {
+                            "number": -5.97
+                        }
+                    ],
+                    [
+                        {
+                            "string": "SUPER"
+                        },
+                        {
+                            "number": -0.88
+                        },
+                        {
+                            "number": -10.65
+                        },
+                        {
+                            "number": -10.06
+                        },
+                        {
+                            "number": -7.44
+                        },
+                        {
+                            "number": 1.7
+                        },
+                        {
+                            "number": -6.44
+                        }
+                    ],
+                    [
+                        {
+                            "string": "ULTRA"
+                        },
+                        {
+                            "number": 9.29
+                        },
+                        {
+                            "number": 15.33
+                        },
+                        {
+                            "number": -2.27
+                        },
+                        {
+                            "number": 5.27
+                        },
+                        {
+                            "number": 2.14
+                        },
+                        {
+                            "number": -3.73
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            },
+            {
+                "name": "Chart2",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "Total US"
+                        },
+                        {
+                            "string": "CA"
+                        },
+                        {
+                            "string": "FL"
+                        },
+                        {
+                            "string": "TX"
+                        },
+                        {
+                            "string": "NY"
+                        },
+                        {
+                            "string": "IL"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "VALUE"
+                        },
+                        {
+                            "number": -24.62
+                        },
+                        {
+                            "number": -61.88
+                        },
+                        {
+                            "number": 3.78
+                        },
+                        {
+                            "number": -16.56
+                        },
+                        {
+                            "number": -17.9
+                        },
+                        {
+                            "number": -20.08
+                        }
+                    ],
+                    [
+                        {
+                            "string": "MID"
+                        },
+                        {
+                            "number": -3.25
+                        },
+                        {
+                            "number": -31.21
+                        },
+                        {
+                            "number": -0.17
+                        },
+                        {
+                            "number": -2.74
+                        },
+                        {
+                            "number": 3.32
+                        },
+                        {
+                            "number": -5.98
+                        }
+                    ],
+                    [
+                        {
+                            "string": "PREMIUM"
+                        },
+                        {
+                            "number": -7.16
+                        },
+                        {
+                            "number": -25.68
+                        },
+                        {
+                            "number": -9.23
+                        },
+                        {
+                            "number": -3.07
+                        },
+                        {
+                            "number": 0.91
+                        },
+                        {
+                            "number": -0.27
+                        }
+                    ],
+                    [
+                        {
+                            "string": "SUPER"
+                        },
+                        {
+                            "number": -0.05
+                        },
+                        {
+                            "number": -12.04
+                        },
+                        {
+                            "number": -9.77
+                        },
+                        {
+                            "number": 1.48
+                        },
+                        {
+                            "number": 13.08
+                        },
+                        {
+                            "number": -4.73
+                        }
+                    ],
+                    [
+                        {
+                            "string": "ULTRA"
+                        },
+                        {
+                            "number": 22.69
+                        },
+                        {
+                            "number": 29.96
+                        },
+                        {
+                            "number": 24.17
+                        },
+                        {
+                            "number": 21.1
+                        },
+                        {
+                            "number": 38.93
+                        },
+                        {
+                            "number": 16.32
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+]

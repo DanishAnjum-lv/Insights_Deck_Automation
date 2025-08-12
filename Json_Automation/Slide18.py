@@ -14,7 +14,7 @@ from pptx import Presentation
 
 def retrieve_relevant_data(): 
 
-    input_path = r"Insights_Deck_Automation\Excel_Templates\Slide18\Slide18.xlsx"
+    input_path = r"Excel_Templates\Slide18\Slide18.xlsx"
     
 
     # Load all sheets into a dictionary of DataFrames
@@ -109,7 +109,7 @@ def convert_growth_data_from_excel(input_path, template_path):
         "template": template_path,
         "data": [
             {
-                "name": "Growth Chart",
+                "name": "Chart1",
                 "table": [
                     # Header row: Company names
                     [{"string": "Category"}] + [{"string": company} for company in companies],
@@ -132,14 +132,14 @@ def convert_growth_data_from_excel(input_path, template_path):
 
 def Slide18_json_generation(template_path):
     # Specify the input Excel file and the template path
-    input_excel_path = r"Insights_Deck_Automation\Excel_Templates\Slide18\Slide18.xlsx"
+    input_excel_path = r"Excel_Templates\Slide18\Slide18.xlsx"
     # template_path = "C:\\Users\\divyashish.s.lv\\Downloads\\Insights automattion\\Insights_Deck_Automation\\PPT_Templates\\3_testing.pptx"
 
     # Convert data to ThinkCell-compatible JSON
     growth_json = convert_growth_data_from_excel(input_excel_path, template_path)
 
     # Write JSON to a file
-    with open("Insights_Deck_Automation\\PPTC_files\\Slide18\\slide18.ppttc", "w") as file:
+    with open("PPTC_files\\Slide18\\slide18.ppttc", "w") as file:
         file.write(growth_json)
 
     return 0

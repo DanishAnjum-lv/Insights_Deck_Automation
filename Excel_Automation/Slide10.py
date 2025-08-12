@@ -131,7 +131,7 @@ def Slide10(df,current_year,categories):
     
     
     # Save the output to an Excel file with two sheets
-    output_path = r"Insights_Deck_Automation\Excel_Templates\\Slide10\\Slide10.xlsx"
+    output_path = r"Excel_Templates\\Slide10\\Slide10.xlsx"
     with pd.ExcelWriter(output_path) as writer:
 
         on_prem_share_return_index.to_excel(writer, sheet_name='Chart 1')

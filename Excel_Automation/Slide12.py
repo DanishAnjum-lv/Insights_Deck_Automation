@@ -91,8 +91,18 @@ def Slide12(df,precovid_year,current_year,quarters,categories):
     final_index_comparison = generate_index_comparison(df, quarters, value_column, categories,precovid_year,current_year)
 
     # Save or display the result
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide12\Slide12.xlsx"
-    final_index_comparison.to_excel(output_path, index=False)
+    #New sheet for header & subheader
+    header_text = "On-Premise Split by Category – PRUSA vs Market" 
+    subheader_text = "FY24 share indexed to FY19 baseline"
+
+    output_path = r"Excel_Templates\Slide12\Slide12.xlsx"
+
+    with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
+        final_index_comparison.to_excel(writer, sheet_name='Sheet1', index=False)
+        pd.DataFrame({
+            "HEADER_TEXT": [header_text],
+            "SUBHEADER_TEXT": [subheader_text]
+        }).to_excel(writer, sheet_name='Headers', index=False)
     # print(final_index_comparison)
     print("Sheets exported successfully")
 

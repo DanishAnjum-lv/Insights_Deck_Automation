@@ -97,7 +97,7 @@ def Slide1(data,latest_year,number_of_years):
             'total_value_CAGR_excl_RTD': [total_value_CAGR_excl_RTD]
         })
         print("hereeeeee")
-        output_path = r"Insights_Deck_Automation\Excel_Templates\Slide1\Slide1.xlsx"
+        output_path = r"Excel_Templates\Slide1\Slide1.xlsx"
         with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
             df_chart1.to_excel(writer, index=False, sheet_name="chart1")
             df_chart2.to_excel(writer, index=False, sheet_name="chart2")

@@ -54,11 +54,18 @@ def Slide7(df,year,quarters):
 
     # print("\nTop 10 Winning Brands for On Premise:")
     # print(on_premise_table)
+    #New sheet for header & subheader
+    header_text = "Top 10 Winning Brands by Premise ($M)" 
+    subheader_text = "FY23-FY24 on-premise and off-premise brand leaders"
 
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide7\Slide7.xlsx"
+    output_path = r"Excel_Templates\Slide7\Slide7.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         off_premise_table.to_excel(writer, sheet_name='Chart 1', index=False)
         on_premise_table.to_excel(writer, sheet_name='Chart 2', index=False)
+        pd.DataFrame({
+            "HEADER_TEXT": [header_text],
+            "SUBHEADER_TEXT": [subheader_text]
+        }).to_excel(writer, sheet_name='Headers', index=False)
 
     print("Sheets exported successfully!")
 

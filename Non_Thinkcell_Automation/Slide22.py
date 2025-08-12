@@ -30,7 +30,7 @@ GREEN_COLOR = RGBColor(200, 230, 178)  # #C8E6B2
 
 def retrieve_relevant_data(): 
 
-    input_path = r"Insights_Deck_Automation\Excel_Templates\Slide22\Slide22.xlsx"
+    input_path = r"Excel_Templates\Slide22\Slide22.xlsx"
 
     # Load all sheets into a dictionary of DataFrames
     dataframes = pd.read_excel(input_path, sheet_name=None, engine='openpyxl')
@@ -122,7 +122,7 @@ def fill_non_think_cell_data_slide22(template_path,output_location):
                         fill_color = RED_COLOR
                     elif 90 <= numeric_value <= 99:
                         fill_color = YELLOW_COLOR
-                    elif numeric_value > 100:
+                    elif numeric_value > 99:
                         fill_color = GREEN_COLOR
                     else:
                         fill_color = None  # Default: No coloring if conditions don't match

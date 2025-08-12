@@ -205,7 +205,7 @@ def Slide3(df,current_year):
     growth_contributers= top_growth_contributors(df, current_year, prev_year,supplier_list=supplier_list)
     
     # Save the output to an Excel file with two sheets
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide3\Slide3.xlsx"
+    output_path = r"Excel_Templates\Slide3\Slide3.xlsx"
     with pd.ExcelWriter(output_path) as writer:
         volume_value_growth.to_excel(writer, sheet_name='Chart 1')
         value_growth_premise.to_excel(writer, sheet_name='Table 1')

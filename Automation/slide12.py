@@ -15,7 +15,7 @@ warnings.filterwarnings("ignore")
 
 from Excel_Automation.Slide12 import *
 from Json_Automation.Slide12 import *
-# from Non_Thinkcell_Automation.Slide5 import *
+from Non_Thinkcell_Automation.Slide12 import *
 
 
 
@@ -47,7 +47,7 @@ def automate_slide_12(df,precovid_year,current_year,quarters,categories,ppttc_lo
     run_thinkcell_cli(base_path,base_path+"Insights_Deck_Automation\\PPTC_files\\Slide12\\slide12.ppttc",base_path+"Insights_Deck_Automation\\Output_PPTs\\Slide12\\slide12.pptx",ppttc_local_location)
     
     # 4. Run the non thinkcell charts data filling 
-    # fill_non_think_cell_data_slide5("C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\Output_PPTs\\Slide5\\slide5.pptx","C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\Output_PPTs\\Slide5\\slide5.pptx")
+    fill_non_think_cell_data_slide12(base_path+"Insights_Deck_Automation\\Output_PPTs\\Slide12\\slide12.pptx",base_path+"Insights_Deck_Automation\\Output_PPTs\\Slide12\\slide12.pptx")
     return 0
 
 

@@ -23,7 +23,7 @@ desired_font_size = Pt(11)
 # Function to retrieve the excel sheets for Slide 1
 def retrieve_relevant_data(): 
     # Specify the input path to the Excel teplates folder
-    input_path = r"Insights_Deck_Automation\Excel_Templates\Slide3\Slide3.xlsx"
+    input_path = r"Excel_Templates\Slide3\Slide3.xlsx"
 
     # Load all sheets into a dictionary of DataFrames
     dataframes = pd.read_excel(input_path, sheet_name=None, engine='openpyxl')

@@ -1,6 +1,6 @@
 [
     {
-        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide16.pptx",
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation version 2\\Insights_Deck_Automation\\PPT_Templates\\Slide16.pptx",
         "data": [
             {
                 "name": "Chart1",
@@ -28,19 +28,19 @@
                             "string": "IL"
                         },
                         {
-                            "string": "NJ"
+                            "string": "MI"
                         },
                         {
-                            "string": "MI"
+                            "string": "NJ"
                         },
                         {
                             "string": "GA"
                         },
                         {
-                            "string": "OH"
+                            "string": "PA"
                         },
                         {
-                            "string": "PA"
+                            "string": "OH"
                         }
                     ],
                     [
@@ -86,37 +86,37 @@
                             "string": "On-prem value growth"
                         },
                         {
-                            "number": 0.74
+                            "number": 0.62
                         },
                         {
-                            "number": -3.26
+                            "number": -2.65
                         },
                         {
-                            "number": -5.12
+                            "number": -5.1
                         },
                         {
-                            "number": -2.07
+                            "number": -2.25
                         },
                         {
-                            "number": 0.74
+                            "number": 0.16
                         },
                         {
-                            "number": -1.47
+                            "number": -1.93
                         },
                         {
-                            "number": 0.57
+                            "number": 2.75
                         },
                         {
-                            "number": 1.88
+                            "number": -1.45
                         },
                         {
-                            "number": -4.17
+                            "number": -4.13
                         },
                         {
-                            "number": -0.47
+                            "number": 1.1
                         },
                         {
-                            "number": 0.3
+                            "number": 0.92
                         }
                     ],
                     [
@@ -124,37 +124,37 @@
                             "string": "On-prem volume growth"
                         },
                         {
-                            "number": -0.57
+                            "number": -0.48
                         },
                         {
-                            "number": -5.87
+                            "number": -4.98
                         },
                         {
-                            "number": 0.72
+                            "number": 0.79
                         },
                         {
-                            "number": -0.22
+                            "number": -0.45
                         },
                         {
-                            "number": -4.26
+                            "number": -4.66
                         },
                         {
-                            "number": -1.89
+                            "number": -2.25
                         },
                         {
-                            "number": 0.1
+                            "number": -1.06
                         },
                         {
-                            "number": -1.98
+                            "number": -1.62
                         },
                         {
-                            "number": -3.76
+                            "number": -3.34
                         },
                         {
-                            "number": -4.68
+                            "number": -4.35
                         },
                         {
-                            "number": -4.97
+                            "number": -3.37
                         }
                     ],
                     [

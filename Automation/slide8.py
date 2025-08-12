@@ -15,7 +15,7 @@ warnings.filterwarnings("ignore")
 
 from Excel_Automation.Slide8 import *
 from Json_Automation.Slide8 import *
-# from Non_Thinkcell_Automation.Slide5 import *
+from Non_Thinkcell_Automation.Slide8 import *
 
 
 
@@ -48,7 +48,7 @@ def automate_slide_8(df,year,quarters,ppttc_local_location,base_path):
     run_thinkcell_cli(base_path,base_path+"Insights_Deck_Automation\\PPTC_files\\Slide8\\slide8.ppttc",base_path+"Insights_Deck_Automation\\Output_PPTs\\Slide8\\slide8.pptx",ppttc_local_location)
     
     # 4. Run the non thinkcell charts data filling 
-    # fill_non_think_cell_data_slide5("C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\Output_PPTs\\Slide5\\slide5.pptx","C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\Output_PPTs\\Slide5\\slide5.pptx")
+    fill_non_think_cell_data_slide8(base_path+"Insights_Deck_Automation\\Output_PPTs\\Slide8\\slide8.pptx",base_path+"Insights_Deck_Automation\\Output_PPTs\\Slide8\\slide8.pptx")
     return 0
 
 

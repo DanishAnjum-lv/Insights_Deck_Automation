@@ -22,7 +22,7 @@ desired_font_size = Pt(11)
 
 def retrieve_relevant_data(): 
 
-    input_path = r"Insights_Deck_Automation\Excel_Templates\Slide5\Slide5.xlsx"
+    input_path = r"Excel_Templates\Slide5\Slide5.xlsx"
 
     # Load all sheets into a dictionary of DataFrames
     dataframes = pd.read_excel(input_path, sheet_name=None, engine='openpyxl')
@@ -31,15 +31,19 @@ def retrieve_relevant_data():
     df_chart1 = dataframes["Chart 1"]
     df_table1 = dataframes["Table 1"]
     df_additional = dataframes["Jameson Callout"]
+
+    headers_df = dataframes["Headers"]
+    header_text = headers_df.loc[0, "HEADER_TEXT"]
+    subheader_text = headers_df.loc[0, "SUBHEADER_TEXT"]
     
 
-    return df_chart1,df_table1,df_additional
+    return df_chart1,df_table1,df_additional,header_text,subheader_text
 
 
 
 # function to go through the deck & fill in the data from the tables 
 def fill_non_think_cell_data_slide5(template_path,output_location):
-    df_chart1,df_table1,df_additional = retrieve_relevant_data()
+    df_chart1,df_table1,df_additional,header_text,subheader_text = retrieve_relevant_data()
 
     
 
@@ -53,6 +57,11 @@ def fill_non_think_cell_data_slide5(template_path,output_location):
     tables = []
     table_count = 0
     for shape in slide.shapes:
+        if shape.has_text_frame:
+            if "header_placeholder" in shape.text.lower():
+                shape.text = header_text
+            elif "subheader_placeholder" in shape.text.lower():
+                shape.text = subheader_text
         #print(f"Checking shape: {shape} | Shape Type: {type(shape)}")
         if shape.has_table:
             tables.append(shape.table)

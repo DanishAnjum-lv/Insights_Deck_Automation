@@ -1,6 +1,6 @@
 [
     {
-        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide24.pptx",
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation version 2\\Insights_Deck_Automation\\PPT_Templates\\Slide24.pptx",
         "data": [
             {
                 "name": "Chart1",
@@ -80,34 +80,34 @@
                             "string": "Market"
                         },
                         {
-                            "number": 9.44
+                            "number": 9.12
                         },
                         {
-                            "number": 2.47
+                            "number": 2.36
                         },
                         {
-                            "number": 6.63
+                            "number": 6.62
                         },
                         {
-                            "number": 12.92
+                            "number": 12.81
                         },
                         {
-                            "number": -0.53
+                            "number": -0.39
                         },
                         {
-                            "number": 12.69
+                            "number": 12.72
                         },
                         {
-                            "number": 3.83
+                            "number": 2.49
                         },
                         {
-                            "number": 13.9
+                            "number": 13.49
                         },
                         {
                             "number": 0.32
                         },
                         {
-                            "number": 6.79
+                            "number": 6.49
                         }
                     ],
                     [
@@ -115,34 +115,34 @@
                             "string": "PRUSA"
                         },
                         {
-                            "number": 5.17
+                            "number": -2.48
                         },
                         {
-                            "number": 1.07
+                            "number": -1.82
                         },
                         {
-                            "number": -14.76
+                            "number": -2.74
                         },
                         {
-                            "number": -17.03
+                            "number": -0.05
                         },
                         {
-                            "number": -28.82
+                            "number": -25.55
                         },
                         {
-                            "number": -27.13
+                            "number": -25.68
                         },
                         {
-                            "number": -17.7
+                            "number": -17.98
                         },
                         {
-                            "number": -1.49
+                            "number": -0.07
                         },
                         {
-                            "number": -1.31
+                            "number": 5.07
                         },
                         {
-                            "number": -5.71
+                            "number": -10.39
                         }
                     ],
                     [
@@ -150,34 +150,34 @@
                             "string": "PRUSA (Excl Avion)"
                         },
                         {
-                            "number": 12.13
+                            "number": 2.71
                         },
                         {
-                            "number": 1.29
+                            "number": -2.41
                         },
                         {
-                            "number": -12.49
+                            "number": 3.78
                         },
                         {
-                            "number": -14.85
+                            "number": 5.11
                         },
                         {
-                            "number": -17.68
+                            "number": -13.52
                         },
                         {
-                            "number": -11.49
+                            "number": -9.11
                         },
                         {
-                            "number": 10.89
+                            "number": 10.29
                         },
                         {
-                            "number": 12.79
+                            "number": 14.81
                         },
                         {
-                            "number": 1.9
+                            "number": 9.03
                         },
                         {
-                            "number": -0.06
+                            "number": -6.37
                         }
                     ],
                     [

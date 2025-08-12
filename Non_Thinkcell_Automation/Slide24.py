@@ -20,7 +20,7 @@ desired_font_size = Pt(11)
 
 def retrieve_relevant_data(): 
 
-    input_path = r"Insights_Deck_Automation\Excel_Templates\Slide24\Slide24.xlsx"
+    input_path = r"Excel_Templates\Slide24\Slide24.xlsx"
 
     # Load all sheets into a dictionary of DataFrames
     dataframes = pd.read_excel(input_path, sheet_name=None, engine='openpyxl')

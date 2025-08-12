@@ -182,7 +182,7 @@ def Slide24(df,year,quarters):
     # print("\nGrowth Rates of Top Brands:")
     # print(growth_rate_df)
 
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide24\Slide24.xlsx"
+    output_path = r"Excel_Templates\Slide24\Slide24.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         result_df1.to_excel(writer, sheet_name='Chart 1')
         result_df.to_excel(writer, sheet_name='Growth Drivers', index=False)

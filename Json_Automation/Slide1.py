@@ -14,7 +14,7 @@ from pptx import Presentation
 
 def retrieve_relevant_data(): 
 
-    input_path = r"Insights_Deck_Automation\Excel_Templates\Slide1\Slide1.xlsx"
+    input_path = r"Excel_Templates\Slide1\Slide1.xlsx"
     # Load all sheets into a dictionary of DataFrames
     dataframes = pd.read_excel(input_path, sheet_name=None, engine='openpyxl')
 
@@ -105,7 +105,7 @@ def Slide1_json_generation(template_path):
     
     # storing the ppttc file for later use
     
-    with open("Insights_Deck_Automation\\PPTC_files\\slide1\\slide1.ppttc", 'w') as file:
+    with open("PPTC_files\\slide1\\slide1.ppttc", 'w') as file:
         file.write(chart1_json)
     
 

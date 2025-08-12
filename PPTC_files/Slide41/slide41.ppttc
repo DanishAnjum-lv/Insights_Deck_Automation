@@ -1,0 +1,187 @@
+[
+    {
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation version 2\\Insights_Deck_Automation\\PPT_Templates\\Slide41.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": "Category"
+                        },
+                        {
+                            "string": "FL"
+                        },
+                        {
+                            "string": "NY"
+                        },
+                        {
+                            "string": "CA"
+                        },
+                        {
+                            "string": "TX"
+                        },
+                        {
+                            "string": "PA"
+                        },
+                        {
+                            "string": "MI"
+                        },
+                        {
+                            "string": "NJ"
+                        },
+                        {
+                            "string": "IL"
+                        },
+                        {
+                            "string": "WI"
+                        },
+                        {
+                            "string": "OH"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ],
+                    [
+                        {
+                            "string": "RUM"
+                        },
+                        {
+                            "number": -2.62
+                        },
+                        {
+                            "number": -5.49
+                        },
+                        {
+                            "number": -4.7
+                        },
+                        {
+                            "number": -1.06
+                        },
+                        {
+                            "number": -2.84
+                        },
+                        {
+                            "number": -7.62
+                        },
+                        {
+                            "number": -7.2
+                        },
+                        {
+                            "number": -5.62
+                        },
+                        {
+                            "number": -3.07
+                        },
+                        {
+                            "number": -2.81
+                        }
+                    ],
+                    [
+                        {
+                            "string": "MALIBU"
+                        },
+                        {
+                            "number": -4.47
+                        },
+                        {
+                            "number": -11.42
+                        },
+                        {
+                            "number": -9.56
+                        },
+                        {
+                            "number": -13.18
+                        },
+                        {
+                            "number": 0.23
+                        },
+                        {
+                            "number": -4.28
+                        },
+                        {
+                            "number": -14.59
+                        },
+                        {
+                            "number": -14.19
+                        },
+                        {
+                            "number": -9.39
+                        },
+                        {
+                            "number": -0.21
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            }
+        ]
+    }
+]

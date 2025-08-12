@@ -201,13 +201,23 @@ def Slide2(df,year,quarters,categories):
 
     # Export the results to Excel
     # output_path = r"Excel_Templates\\Slide2\\Slide2.xlsx"
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide2\Slide2.xlsx"
+    # output_path = r"Insights_Deck_Automation\Excel_Templates\Slide2\Slide2.xlsx"
+
+    #New sheet for header & subheader
+    header_text = "Price Tier Contribution to Total Spirits Value" 
+    subheader_text = ""
+
+    output_path = r"Excel_Templates\Slide2\Slide2.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         output_df_except_sp.to_excel(writer, sheet_name='Chart 1', index=False)
         output_df_sp_only.to_excel(writer, sheet_name='SP+', index=False)
         point_change_df.to_excel(writer, sheet_name='Point Chg', index=False)
         growth_drivers_output_df.to_excel(writer, sheet_name='Growth Drivers', index=False)
         growth_decliners_output_df.to_excel(writer, sheet_name='Growth Decliners', index=False)
+        pd.DataFrame({
+            "HEADER_TEXT": [header_text],
+            "SUBHEADER_TEXT": [subheader_text]
+        }).to_excel(writer, sheet_name='Headers', index=False)
     # print(output_df_except_sp)
     # print(output_df_sp_only)
     # print(point_change_df)              

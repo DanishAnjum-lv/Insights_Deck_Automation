@@ -125,12 +125,17 @@ def Slide16(df,year,quarters):
     # Display or save the results
     # print("Growth Drivers:")
     # print(growth_drivers)
+    header_text = "On-Premise Growth by State – Top 10 by Value" 
+    subheader_text = "FY24 value and volume growth rates"
 
-
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide16\Slide16.xlsx"
+    output_path = r"Excel_Templates\Slide16\Slide16.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         result_df.to_excel(writer, sheet_name='Chart 1', index=False)
         growth_drivers.to_excel(writer, sheet_name='Growth drivers on-prem value', index=False)
+        pd.DataFrame({
+            "HEADER_TEXT": [header_text],
+            "SUBHEADER_TEXT": [subheader_text]
+        }).to_excel(writer, sheet_name='Headers', index=False)
         
     print("Sheets exported successfully!")
 

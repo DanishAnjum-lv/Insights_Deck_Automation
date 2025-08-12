@@ -362,7 +362,7 @@ def Slide23(df,year,quarters,categories):
     # print(result_df)
 
   
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide23\Slide23.xlsx"
+    output_path = r"Excel_Templates\Slide23\Slide23.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         result_df_all.to_excel(writer, sheet_name='TequilaValueGrowth')
         result_df_pr.to_excel(writer, sheet_name='PRUSATequilaValueGrowth')

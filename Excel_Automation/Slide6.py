@@ -70,11 +70,18 @@ def Slide6(df,year,quarters):
 
     # print("\nTop 10 Losing Brands:")
     # print(losing_brands)
+    #New sheet for header & subheader
+    header_text = "Top 10 Winning & Losing Brands ($M)" 
+    subheader_text = "FY23-FY24 brand performance leaders and decliners"
 
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide6\Slide6.xlsx"
+    output_path = r"Excel_Templates\Slide6\Slide6.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         winning_brands.to_excel(writer, sheet_name='Chart 1', index=False)
         losing_brands.to_excel(writer, sheet_name='Chart 2', index=False)
+        pd.DataFrame({
+            "HEADER_TEXT": [header_text],
+            "SUBHEADER_TEXT": [subheader_text]
+        }).to_excel(writer, sheet_name='Headers', index=False)
 
     print("Sheets exported successfully!")
 

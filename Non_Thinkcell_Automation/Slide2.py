@@ -16,7 +16,7 @@ desired_font_size = Pt(14)
 
 def retrieve_relevant_data(): 
 
-    input_path = r"Insights_Deck_Automation\Excel_Templates\Slide2\Slide2.xlsx"
+    input_path = r"Excel_Templates\Slide2\Slide2.xlsx"
 
     # Load all sheets into a dictionary of DataFrames
     dataframes = pd.read_excel(input_path, sheet_name=None, engine='openpyxl')
@@ -28,11 +28,16 @@ def retrieve_relevant_data():
     df_table3 = dataframes["Growth Drivers"]
     df_table4 = dataframes["Growth Decliners"]
 
-    return df_chart1,df_table1,df_table2,df_table3,df_table4
+    headers_df = dataframes["Headers"]
+    header_text = headers_df.loc[0, "HEADER_TEXT"]
+    subheader_text = headers_df.loc[0, "SUBHEADER_TEXT"]
+
+
+    return df_chart1,df_table1,df_table2,df_table3,df_table4,header_text,subheader_text
 
 # function to go through the deck & fill in the data from the tables 
 def fill_non_think_cell_data_slide2(template_path,output_location):
-    df_chart1,df_table1,df_table2,df_table3,df_table4 = retrieve_relevant_data()
+    df_chart1,df_table1,df_table2,df_table3,df_table4,header_text,subheader_text = retrieve_relevant_data()
 
     # Opening a Ppt object & going to the slide number (indexed to 0)
     prs = Presentation(template_path)
@@ -46,6 +51,12 @@ def fill_non_think_cell_data_slide2(template_path,output_location):
 
     # Loop through all shapes in the slide
     for shape in slide.shapes:
+        
+        if shape.has_text_frame:
+            if "header_placeholder" in shape.text.lower():
+                shape.text = header_text
+            elif "subheader_placeholder" in shape.text.lower():
+                shape.text = subheader_text
         # Check if the shape is a rectangle
         if shape.shape_type == 1:  # 1 corresponds to rectangles in python-pptx
             rectangles.append(shape)  # Add the rectangle to the list

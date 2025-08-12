@@ -207,7 +207,7 @@ def Slide4(df, year2,categories,quarter):
     growth_contributers= top_growth_contributors(df, year2, year1)
     
     # Save the output to an Excel file with two sheets
-    output_path =r"Insights_Deck_Automation\Excel_Templates\Slide4\Slide4.xlsx"
+    output_path =r"Excel_Templates\Slide4\Slide4.xlsx"
     with pd.ExcelWriter(output_path) as writer:
         total_dollor_chg.to_excel(writer, sheet_name='Chart 1')
         total_growth_index.to_excel(writer, sheet_name='Table 1')
@@ -219,12 +219,12 @@ def Slide4(df, year2,categories,quarter):
 
 # file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY18-FY24 H2 Sellout.csv"
 # df = pd.read_csv(file_path)
-df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
-year1=2023
-year2=2024
-  # Define the categories to filter
+# df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
+# year1=2023
+# year2=2024
+#   # Define the categories to filter
 
-Slide4(df,year2)
+# Slide4(df,year2)
 
 # df = pd.read_csv(file_path)
 

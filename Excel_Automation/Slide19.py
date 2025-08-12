@@ -190,11 +190,21 @@ def Slide19(df,precovid_year,current_year,quarters):
 
     growth_decliners, growth_drivers = calculate_growth(df,current_year, prusa_index, all_index, output_df)
     
+    #New sheet for header & subheader
+    header_text = "On-Premise Split by State – PRUSA vs Market" 
+    subheader_text = "FY24 share indexed to FY19 baseline, top 10 states by value"
+
     # Step 4: Export to Excel
-    output_path = r"Insights_Deck_Automation\Excel_Templates\Slide19\Slide19.xlsx"
+    output_path = r"Excel_Templates\Slide19\Slide19.xlsx"
+    with pd.ExcelWriter(output_path) as writer:
         output_df.to_excel(writer, sheet_name='Chart 1', index=False)
         growth_decliners.to_excel(writer, sheet_name='growth_decliners', index=False)
         growth_drivers.to_excel(writer, sheet_name='growth_drivers', index=False)
+        pd.DataFrame({
+            "HEADER_TEXT": [header_text],
+            "SUBHEADER_TEXT": [subheader_text]
+        }).to_excel(writer, sheet_name='Headers', index=False)
+
     # print(output_df)
     # print(growth_decliners)
     # print(growth_drivers)

@@ -1,724 +1,726 @@
-[ 
-    {  
-    "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide8.pptx",
-    "data": [
+[
     {
-        "name": "Chart1",
-        "table": [
-            [
-                {
-                    "string": ""
-                },
-                {
-                    "string": "X Axis"
-                },
-                {
-                    "string": "Y Axis"
-                },
-                {
-                    "string": "Size"
-                },
-                {
-                    "string": "Group"
-                }
-            ],
-            [
-                {
-                    "string": "TITOS VODKA"
-                },
-                {
-                    "number": 2958535969.47097
-                },
-                {
-                    "number": 7.866434682688506
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "CROWN ROYAL"
-                },
-                {
-                    "number": 2309658236.516037
-                },
-                {
-                    "number": -1.652353768971049
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "HENNESSY"
-                },
-                {
-                    "number": 1674218855.068476
-                },
-                {
-                    "number": -7.598765015217412
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "JACK DANIELS"
-                },
-                {
-                    "number": 1678391716.555589
-                },
-                {
-                    "number": -3.682946837420542
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "FIREBALL"
-                },
-                {
-                    "number": 1662683155.865408
-                },
-                {
-                    "number": -0.2935407412495428
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "DON JULIO"
-                },
-                {
-                    "number": 948033978.5045764
-                },
-                {
-                    "number": 10.70588119503353
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "ULTRA"
-                }
-            ],
-            [
-                {
-                    "string": "PATRON TEQUILA"
-                },
-                {
-                    "number": 1092516303.661289
-                },
-                {
-                    "number": -3.643418372403184
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "JAMESON"
-                },
-                {
-                    "number": 1288909447.82359
-                },
-                {
-                    "number": 3.890704441528769
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "CASAMIGOS TEQUILA"
-                },
-                {
-                    "number": 774937659.9740096
-                },
-                {
-                    "number": 16.67644740951089
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "JOSE CUERVO"
-                },
-                {
-                    "number": 1135499072.913533
-                },
-                {
-                    "number": 5.135863323991741
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "MID"
-                }
-            ],
-            [
-                {
-                    "string": "JIM BEAM BRBN"
-                },
-                {
-                    "number": 957402883.897372
-                },
-                {
-                    "number": -2.803802774097786
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "MID"
-                }
-            ],
-            [
-                {
-                    "string": "SMIRNOFF VODKA"
-                },
-                {
-                    "number": 1023920028.635519
-                },
-                {
-                    "number": 1.314268477704705
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "MID"
-                }
-            ],
-            [
-                {
-                    "string": "HIGH NOON COCKTAIL"
-                },
-                {
-                    "number": 1032600359.167426
-                },
-                {
-                    "number": 53.77120297103026
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "MID"
-                }
-            ],
-            [
-                {
-                    "string": "BACARDI"
-                },
-                {
-                    "number": 912420895.9551783
-                },
-                {
-                    "number": 0.1539991976417632
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "MID"
-                }
-            ],
-            [
-                {
-                    "string": "CAPTAIN MORGAN RUM"
-                },
-                {
-                    "number": 732907580.0780054
-                },
-                {
-                    "number": -2.248048217402665
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "MID"
-                }
-            ],
-            [
-                {
-                    "string": "GREY GOOSE"
-                },
-                {
-                    "number": 753418494.9698862
-                },
-                {
-                    "number": 1.05622777721146
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "REMY MARTIN"
-                },
-                {
-                    "number": 714447506.9657807
-                },
-                {
-                    "number": -14.858421555806
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "JOHNNIE WALKER"
-                },
-                {
-                    "number": 403189568.1602339
-                },
-                {
-                    "number": -0.4412073234951519
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "MAKERS MARK"
-                },
-                {
-                    "number": 633885768.4162678
-                },
-                {
-                    "number": -1.91495879056679
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "NEW AMSTERDAM VODKA"
-                },
-                {
-                    "number": 679612857.6943831
-                },
-                {
-                    "number": 4.797390979454752
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "MID"
-                }
-            ],
-            [
-                {
-                    "string": "BAILEYS"
-                },
-                {
-                    "number": 640035036.5358348
-                },
-                {
-                    "number": 2.27888152945237
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "KETEL ONE"
-                },
-                {
-                    "number": 628307782.8242533
-                },
-                {
-                    "number": 0.2212056799606454
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "1800 TEQUILA"
-                },
-                {
-                    "number": 525863168.6151981
-                },
-                {
-                    "number": 12.52519524069737
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "ABSOLUT"
-                },
-                {
-                    "number": 570612070.4351528
-                },
-                {
-                    "number": -1.837080847135453
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "WOODFORD RESERVE"
-                },
-                {
-                    "number": 434118435.9304513
-                },
-                {
-                    "number": 5.716600336750166
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "BULLEIT WHISKEY"
-                },
-                {
-                    "number": 506804375.8880539
-                },
-                {
-                    "number": 9.51033595263353
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "DUSSE COGNAC"
-                },
-                {
-                    "number": 504509648.8299111
-                },
-                {
-                    "number": -3.807691860577478
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "SVEDKA"
-                },
-                {
-                    "number": 473736236.0740919
-                },
-                {
-                    "number": -3.977602504289279
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "MID"
-                }
-            ],
-            [
-                {
-                    "string": "EVAN WILLIAMS"
-                },
-                {
-                    "number": 383179794.8943418
-                },
-                {
-                    "number": 3.73329239296234
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "MID"
-                }
-            ],
-            [
-                {
-                    "string": "MALIBU"
-                },
-                {
-                    "number": 448293842.4942454
-                },
-                {
-                    "number": 1.178294268779245
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "MID"
-                }
-            ],
-            [
-                {
-                    "string": "TANQUERAY GIN"
-                },
-                {
-                    "number": 424331120.0694541
-                },
-                {
-                    "number": 2.456175945035843
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "HORNITOS"
-                },
-                {
-                    "number": 402772405.771516
-                },
-                {
-                    "number": 14.8695862489002
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "CLASE AZUL TEQUILA"
-                },
-                {
-                    "number": 401071978.7861624
-                },
-                {
-                    "number": 12.97224275255764
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "ULTRA"
-                }
-            ],
-            [
-                {
-                    "string": "CIROC"
-                },
-                {
-                    "number": 352293624.7912778
-                },
-                {
-                    "number": -12.2646652977351
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "SUPER"
-                }
-            ],
-            [
-                {
-                    "string": "ESPOLON"
-                },
-                {
-                    "number": 338548695.5826114
-                },
-                {
-                    "number": 15.46622846456371
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "E&J BRANDY"
-                },
-                {
-                    "number": 319943529.2448244
-                },
-                {
-                    "number": -3.430426841981238
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "MID"
-                }
-            ],
-            [
-                {
-                    "string": "GRAND MARNIER"
-                },
-                {
-                    "number": 319202991.221073
-                },
-                {
-                    "number": -4.355316677678878
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "ULTRA"
-                }
-            ],
-            [
-                {
-                    "string": "WILD TURKEY"
-                },
-                {
-                    "number": 254758323.340575
-                },
-                {
-                    "number": -1.069172173281274
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "BUCHANANS"
-                },
-                {
-                    "number": 231184048.9188291
-                },
-                {
-                    "number": -0.1072121747457522
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": "DEEP EDDY VODKA"
-                },
-                {
-                    "number": 295511292.8637459
-                },
-                {
-                    "number": 7.692728419895145
-                },
-                {
-                    "number": 0.01
-                },
-                {
-                    "string": "PREMIUM"
-                }
-            ],
-            [
-                {
-                    "string": ""
-                },
-                {
-                    "string": ""
-                },
-                {
-                    "string": ""
-                },
-                {
-                    "string": ""
-                },
-                {
-                    "string": ""
-                }
-            ]
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\From_March_2025\\Automatrix\\Insights_Deck_Automation\\PPT_Templates\\Slide8.pptx",
+        "data": [
+            {
+                "name": "Chart1",
+                "table": [
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": "X Axis"
+                        },
+                        {
+                            "string": "Y Axis"
+                        },
+                        {
+                            "string": "Size"
+                        },
+                        {
+                            "string": "Group"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "TITO'S VODKA"
+                        },
+                        {
+                            "number": 3060014355.707685
+                        },
+                        {
+                            "number": 3.430020364256725
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "CROWN ROYAL"
+                        },
+                        {
+                            "number": 2285704446.446553
+                        },
+                        {
+                            "number": -0.9794869317581334
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "JACK DANIEL'S"
+                        },
+                        {
+                            "number": 1573730081.590271
+                        },
+                        {
+                            "number": -6.122410711970272
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "HENNESSY"
+                        },
+                        {
+                            "number": 1465266351.408046
+                        },
+                        {
+                            "number": -12.52946607842333
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "DON JULIO"
+                        },
+                        {
+                            "number": 1308216352.744134
+                        },
+                        {
+                            "number": 37.9925595924006
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "ULTRA"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "FIREBALL"
+                        },
+                        {
+                            "number": 1575797264.862909
+                        },
+                        {
+                            "number": -5.225643304077121
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "HIGH NOON COCKTAIL"
+                        },
+                        {
+                            "number": 1420135181.374429
+                        },
+                        {
+                            "number": 25.82356156966839
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "MID"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "JAMESON"
+                        },
+                        {
+                            "number": 1229977676.276413
+                        },
+                        {
+                            "number": -4.572219689031476
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "JOSE CUERVO"
+                        },
+                        {
+                            "number": 1143456423.479615
+                        },
+                        {
+                            "number": 0.7050909672163153
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "MID"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "PATRON TEQUILA"
+                        },
+                        {
+                            "number": 987541314.9599822
+                        },
+                        {
+                            "number": -9.608551227062723
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "CASAMIGOS TEQUILA"
+                        },
+                        {
+                            "number": 682889337.3886805
+                        },
+                        {
+                            "number": -11.87815837836767
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "JIM BEAM BRBN"
+                        },
+                        {
+                            "number": 942019828.1794498
+                        },
+                        {
+                            "number": -1.603341928004764
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "MID"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "SMIRNOFF VODKA"
+                        },
+                        {
+                            "number": 999926089.830883
+                        },
+                        {
+                            "number": -2.343341094383145
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "MID"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "BACARDI"
+                        },
+                        {
+                            "number": 883154010.1153498
+                        },
+                        {
+                            "number": -3.207608020549568
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "MID"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "GREY GOOSE"
+                        },
+                        {
+                            "number": 750629560.0578015
+                        },
+                        {
+                            "number": -0.3701707524708664
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "CAPTAIN MORGAN RUM"
+                        },
+                        {
+                            "number": 680435312.5063596
+                        },
+                        {
+                            "number": -7.159465804141507
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "MID"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "JOHNNIE WALKER"
+                        },
+                        {
+                            "number": 400855637.537886
+                        },
+                        {
+                            "number": -0.5788668176604062
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "NEW AMSTERDAM VODKA"
+                        },
+                        {
+                            "number": 696105777.1119965
+                        },
+                        {
+                            "number": -16.5079557672956
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "MID"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "REMY MARTIN"
+                        },
+                        {
+                            "number": 568106177.2878101
+                        },
+                        {
+                            "number": -20.48314652247501
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "MAKER'S MARK"
+                        },
+                        {
+                            "number": 598449379.8000546
+                        },
+                        {
+                            "number": -5.585599582027534
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "BAILEYS"
+                        },
+                        {
+                            "number": 618075031.2416205
+                        },
+                        {
+                            "number": -3.431062995093515
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "KETEL ONE"
+                        },
+                        {
+                            "number": 629630120.9169981
+                        },
+                        {
+                            "number": 0.2104602439907621
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "1800 TEQUILA"
+                        },
+                        {
+                            "number": 549688388.0971951
+                        },
+                        {
+                            "number": 4.009125139348058
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "WOODFORD RESERVE"
+                        },
+                        {
+                            "number": 420742634.1145116
+                        },
+                        {
+                            "number": -1.464790266854388
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "ABSOLUT"
+                        },
+                        {
+                            "number": 533850298.5060626
+                        },
+                        {
+                            "number": -6.442515648338009
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "CLASE AZUL TEQUILA"
+                        },
+                        {
+                            "number": 487368355.1498541
+                        },
+                        {
+                            "number": 21.51643119643165
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "ULTRA"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "BULLEIT WHISKEY"
+                        },
+                        {
+                            "number": 443331984.9054502
+                        },
+                        {
+                            "number": -12.52404162284184
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "D'USSE COGNAC"
+                        },
+                        {
+                            "number": 439208326.8900908
+                        },
+                        {
+                            "number": -17.74827162892215
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "SVEDKA"
+                        },
+                        {
+                            "number": 447580745.9154118
+                        },
+                        {
+                            "number": -5.521108196289504
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "MID"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "EVAN WILLIAMS"
+                        },
+                        {
+                            "number": 368053370.8480252
+                        },
+                        {
+                            "number": -6.80848023172147
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "MID"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "ESPOLON"
+                        },
+                        {
+                            "number": 421219168.0061377
+                        },
+                        {
+                            "number": 24.42125674780489
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "HORNITOS"
+                        },
+                        {
+                            "number": 418225295.1783309
+                        },
+                        {
+                            "number": 3.836630609590719
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "TANQUERAY GIN"
+                        },
+                        {
+                            "number": 399231182.910529
+                        },
+                        {
+                            "number": -5.915177080299161
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "MALIBU"
+                        },
+                        {
+                            "number": 411448045.4279378
+                        },
+                        {
+                            "number": -8.7323558389789
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "MID"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "TEREMANA TEQUILA"
+                        },
+                        {
+                            "number": 313991523.9198492
+                        },
+                        {
+                            "number": 17.2492708475644
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "BUCHANAN'S"
+                        },
+                        {
+                            "number": 275109244.6667832
+                        },
+                        {
+                            "number": -12.40203827264634
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "WILD TURKEY"
+                        },
+                        {
+                            "number": 237709977.5783737
+                        },
+                        {
+                            "number": -6.67091256423179
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "BUFFALO TRACE"
+                        },
+                        {
+                            "number": 291839561.0283808
+                        },
+                        {
+                            "number": 25.89488707356779
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "SUPER"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "DEEP EDDY VODKA"
+                        },
+                        {
+                            "number": 285355326.7189609
+                        },
+                        {
+                            "number": -3.436743836881984
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "PREMIUM"
+                        }
+                    ],
+                    [
+                        {
+                            "string": "GRAND MARNIER"
+                        },
+                        {
+                            "number": 281745157.9491939
+                        },
+                        {
+                            "number": -11.83388109991531
+                        },
+                        {
+                            "number": 0.01
+                        },
+                        {
+                            "string": "ULTRA"
+                        }
+                    ],
+                    [
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        },
+                        {
+                            "string": ""
+                        }
+                    ]
+                ]
+            }
         ]
     }
-    ]}]
+]

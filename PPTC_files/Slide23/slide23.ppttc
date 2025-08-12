@@ -1,6 +1,6 @@
 [
     {
-        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation\\Insights_Deck_Automation\\PPT_Templates\\Slide23.pptx",
+        "template": "C:\\Users\\danish.shaik.lv\\Documents\\PRUSA FY24 H2\\Insights Deck Automation version 2\\Insights_Deck_Automation\\PPT_Templates\\Slide23.pptx",
         "data": [
             {
                 "name": "Chart1",
@@ -50,19 +50,19 @@
                             "string": "Off-Premise"
                         },
                         {
-                            "number": 7.2
+                            "number": 6.6
                         },
                         {
-                            "number": -2.7
+                            "number": 4.5
                         },
                         {
-                            "number": 2.7
+                            "number": -1.9
                         },
                         {
-                            "number": -3.9
+                            "number": -3.7
                         },
                         {
-                            "number": 24.7
+                            "number": 24.6
                         }
                     ],
                     [
@@ -70,19 +70,19 @@
                             "string": "On-Premise"
                         },
                         {
-                            "number": 4.3
+                            "number": 4.5
                         },
                         {
-                            "number": -4.5
+                            "number": -1.3
                         },
                         {
-                            "number": -0.5
+                            "number": 1.7
                         },
                         {
-                            "number": 26.5
+                            "number": 26.1
                         },
                         {
-                            "number": 23.0
+                            "number": 15.1
                         }
                     ],
                     [
@@ -155,19 +155,19 @@
                             "string": "Off-Premise"
                         },
                         {
-                            "number": -10.4
+                            "number": -14.2
                         },
                         {
-                            "number": -34.0
+                            "number": -18.4
                         },
                         {
-                            "number": -9.3
+                            "number": -18.7
                         },
                         {
-                            "number": 0.9
+                            "number": -8.8
                         },
                         {
-                            "number": -3.4
+                            "number": -3.3
                         }
                     ],
                     [
@@ -175,19 +175,19 @@
                             "string": "On-Premise"
                         },
                         {
-                            "number": -1.9
+                            "number": 3.5
                         },
                         {
-                            "number": -9.5
+                            "number": 25.0
                         },
                         {
-                            "number": -6.6
+                            "number": 0.0
                         },
                         {
-                            "number": -1.3
+                            "number": -5.2
                         },
                         {
-                            "number": 20.6
+                            "number": 25.5
                         }
                     ],
                     [

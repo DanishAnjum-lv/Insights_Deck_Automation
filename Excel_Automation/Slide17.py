@@ -374,7 +374,7 @@ def Slide17(df,curre_year,quarters):
     )
     
     # Save the combined DataFrame to Excel
-    output_path = r"Insights_Deck_Automation\Excel_Templates\\Slide17\\Slide17.xlsx"
+    output_path = r"Excel_Templates\\Slide17\\Slide17.xlsx"
     with pd.ExcelWriter(output_path, engine='openpyxl') as writer:
         gap_to_market.to_excel(writer, sheet_name='Chart 1')
         combined_df.to_excel(writer, sheet_name='Table 1', index=False)
@@ -385,7 +385,7 @@ def Slide17(df,curre_year,quarters):
 # Load the dataset
 # file_path = "C:\\Users\\divyashish.s.lv\\Downloads\\FY18-FY24 H2 Sellout.csv"
 # df = pd.read_csv(file_path)
-curre_year=2024
-prec_year = 2023
-df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
-Slide17(df,curre_year)
+# curre_year=2024
+# prec_year = 2023
+# df = pd.read_csv(r"Insights_Deck_Automation\Sellout_files\Aggregated_sellout.csv")
+# Slide17(df,curre_year)

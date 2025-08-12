@@ -9,7 +9,7 @@ from pptx import Presentation
 
 def retrieve_relevant_data(): 
 
-    input_path = r"Insights_Deck_Automation\Excel_Templates\Slide6\Slide6.xlsx"
+    input_path = r"Excel_Templates\Slide6\Slide6.xlsx"
 
     # Load all sheets into a dictionary of DataFrames
     dataframes = pd.read_excel(input_path, sheet_name=None, engine='openpyxl')
@@ -55,10 +55,10 @@ def convert_thinkcell_chart(data1,data2,template_path):
             "name": "Chart2",
                 "table": [
                     # Header row: Include the 'Category' column and the rest of the columns from the dataframe.
-                    [{"string": "Category"}] + [{"string": col} for col in data1.columns[1:]],
+                    [{"string": "Category"}] + [{"string": col} for col in data2.columns[1:]],
 
                     # Empty row for spacing after the header.
-                    [{"string": ""}] * len(data1.columns),
+                    [{"string": ""}] * len(data2.columns),
 
                     # Rows for each category.
                     *[
@@ -145,7 +145,7 @@ def Slide6_json_generation(template_path):
     
     # storing the ppttc file for later use
     
-    with open(r"Insights_Deck_Automation\PPTC_files\Slide6\slide6.ppttc", 'w') as file:
+    with open(r"PPTC_files\Slide6\slide6.ppttc", 'w') as file:
         file.write(chart1_json)
     
 
